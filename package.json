@@ -1,0 +1,30 @@
+{
+  "name": "apron-quest",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "A cooking practice game: learn real recipes by playing them.",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "build:single": "vite build --mode single",
+    "preview": "vite preview --host",
+    "typecheck": "tsc --noEmit",
+    "check": "tsx tools/check-recipes.ts && tsx tools/check-notes.ts"
+  },
+  "dependencies": {
+    "preact": "^10.29.8",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@fontsource/potta-one": "^5.3.1",
+    "@fontsource/zen-maru-gothic": "^5.3.2",
+    "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.5",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

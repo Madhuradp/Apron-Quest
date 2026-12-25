@@ -1,0 +1,4 @@
+/* Potta One for headings, Zen Maru Gothic for everything else. Both are open fonts and travel with the game. */
+@font-face { font-family: 'Potta One'; font-weight: 400; font-display: swap; src: url('@fontsource/potta-one/files/potta-one-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Zen Maru Gothic'; font-weight: 500; font-display: swap; src: url('@fontsource/zen-maru-gothic/files/zen-maru-gothic-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Zen Maru Gothic'; font-weight: 700; font-display: swap; src: url('@fontsource/zen-maru-gothic/files/zen-maru-gothic-latin-700-normal.woff2') format('woff2'); }

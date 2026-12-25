@@ -1,0 +1,28 @@
+/** Checks every recipe for mistakes before a player finds them. Run with: npm run check */
+import { existsSync, readFileSync } from 'node:fs';
+import { FOODS } from '../src/art/foods';
+import type { Amt, Recipe, Step } from '../src/core/types';
+import { amtKey, uses } from '../src/core/units';
+import { CATS, RECIPES } from '../src/data';
+
+const dishes3 = readFileSync('src/three/dish3.ts', 'utf8') + readFileSync('src/three/dish3b.ts', 'utf8') + (existsSync('src/three/dish3c.ts') ? readFileSync('src/three/dish3c.ts', 'utf8') : '');
+const bad: string[] = [], warn: string[] = []; const n = (a: Amt) => (typeof a === 'string' ? null : a[1]);
+const keysOf = (s: Step): string[] => { const o: any = s, k: string[] = [...uses(s).map(amtKey)]; for (const f of ['k', 'oil', 'fat'] as const) if (typeof o[f] === 'string') k.push(o[f]); if (o.also) k.push(...o.also); if (o.with) k.push(...o.with); if (o.bits) k.push(...o.bits.filter((b: string) => !FOODS[b])); if (o.only) k.push(...o.only); if (o.ings) k.push(...o.ings); if (o.ladle) k.push(o.ladle.k); if (s.a === 'layer') for (const q of Object.values(s.opts)) if (q.k) k.push(q.k); if (s.a === 'place') k.push(...s.items.map((i) => i.k).filter((x) => !x.startsWith('_'))); return k; };
+const mid = (s: Step): number => (s.a === 'stove' || s.a === 'oven' ? (s.mins[0] + s.mins[1]) / 2 : s.a === 'rest' ? s.mins : s.a === 'griddle' ? s.sides[0] + (s.single ? 0 : s.sides[1]) : 0);
+for (const r of RECIPES as Recipe[]) {
+  const E = (m: string) => bad.push(`${r.id}: ${m}`), W = (m: string) => warn.push(`${r.id}: ${m}`), keys = new Set(r.ing.map((i) => i.k)), made = new Set(r.ing.filter((i) => i.made).map((i) => i.k));
+  if (RECIPES.filter((x) => x.id === r.id).length > 1) E('id used twice'); if (!new RegExp(`(^|[\\s{,])('${r.id}'|${r.id}): \\(`, 'm').test(dishes3)) E('has no 3D dish in src/three/dish3.ts, dish3b.ts or dish3c.ts'); if (!existsSync(`src/assets/dish/${r.id}.webp`)) E('has no card picture in src/assets/dish. Make one with /tools/photo.html'); for (const c of r.cats) if (!CATS.some((x) => x.id === c) && !['comfort', 'project'].includes(c)) E(`unknown shelf "${c}"`);
+  if (new Set(r.ing.map((i) => i.k)).size !== r.ing.length) E('an ingredient is listed twice'); for (const i of r.ing) { if (!FOODS[i.f ?? i.k]) E(`no picture for ingredient "${i.f ?? i.k}"`); if (!(i.n > 0)) E(`${i.k} has no amount`); }
+  const used = new Set<string>(r.versions.flatMap((v) => v.buy ?? [])); const sums: Record<string, number> = {};
+  for (const s of r.stages) { let t = 0; for (const p of s.steps) { t += mid(p); for (const k of keysOf(p)) { if (!keys.has(k)) E(`step "${p.t}" uses "${k}", which is not in the ingredient list`); } for (const a of uses(p)) used.add(amtKey(a));
+      if (p.a === 'measure') for (const a of p.items) { const v = n(a), k = amtKey(a), i = r.ing.find((x) => x.k === k); if (i && !i.made) sums[k] = (sums[k] ?? 0) + (v ?? i.n); }
+      const o: any = p; if (p.t.length > 42) W(`long step title "${p.t}"`); if (p.say.length > 330) W(`long text in "${p.t}" (${p.say.length})`); if (/—|–/.test(JSON.stringify(p).replace(/\d–\d/g, ''))) E(`long dash in "${p.t}"`); for (const f of ['mins', 'heat', 'temp', 'sides'] as const) if (o[f] && f !== 'sides' && o[f][0] > o[f][1]) E(`${f} is backwards in "${p.t}"`);
+      if (p.a === 'mix') { if (p.looks.length < 3) E(`"${p.t}" needs at least 3 looks`); if (p.looks.length === 4 && !(p.stop && p.stop[1] <= 1.35)) E(`"${p.t}" has an overdone look but no upper limit`); if (p.looks.length === 3 && p.stop && p.stop[1] < 1.4) W(`"${p.t}" can be overdone but has no look for it`); }
+      if (p.a === 'rest' && p.q && new Set(p.q).size !== 4) E(`quiz in "${p.t}" has repeated answers`); if (p.a === 'stove' && p.temp && !p.deep) W(`"${p.t}" has a thermometer but no deep oil`); }
+    if (t > s.mins * 1.12) E(`stage "${s.name}" says ${s.mins} min but its steps need ${Math.round(t)}`); if (t < s.mins * 0.3 && s.mins > 25) W(`stage "${s.name}" says ${s.mins} min but the clocks only add up to ${Math.round(t)}`); }
+  for (const i of r.ing) if (!used.has(i.k)) E(`"${i.k}" is listed but never used`); for (const [k, v] of Object.entries(sums)) { const i = r.ing.find((x) => x.k === k)!; if (v > i.n * 1.04) E(`measures ${v} ${i.u} of ${k}, but the list says ${i.n}`); }
+  for (const v of r.versions) { const st = v.stages.map((id) => r.stages.find((s) => s.id === id)!).filter(Boolean); if (st.length !== v.stages.length) E(`version "${v.name}" has an unknown stage`); for (const b of v.buy ?? []) if (!made.has(b)) E(`version "${v.name}" buys "${b}", which is not marked as made`); const last = st[st.length - 1]?.steps; if (!last?.some((p) => p.a === 'place' && p.final)) W(`version "${v.name}" does not end with plating`); const need = new Set(st.flatMap((s) => s.steps.flatMap(keysOf))); for (const m of made) if (need.has(m) && !(v.buy ?? []).includes(m) && r.versions.some((o) => (o.buy ?? []).includes(m)) && !r.stages.some((s) => v.stages.includes(s.id) && r.versions.filter((o) => (o.buy ?? []).includes(m)).every((o) => !o.stages.includes(s.id)))) E(`version "${v.name}" uses "${m}" but neither makes nor buys it`); }
+  for (const [t, h] of r.refs ?? []) if (!/^https:\/\//.test(h)) E(`bad link ${t}`);
+}
+console.log(`${RECIPES.length} recipes, ${RECIPES.reduce((a, r) => a + r.versions.length, 0)} versions, ${RECIPES.reduce((a, r) => a + r.stages.reduce((b, s) => b + s.steps.length, 0), 0)} steps`);
+if (warn.length) console.log('\nWorth a look:\n  ' + warn.join('\n  ')); if (bad.length) { console.log('\nMistakes:\n  ' + bad.join('\n  ')); process.exit(1); } console.log('\nNo mistakes found.');

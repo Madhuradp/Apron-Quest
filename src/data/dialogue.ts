@@ -1,0 +1,73 @@
+/** What each instructor says around the steps. The cooking instructions themselves never change. */
+export type Cue = 'hi' | 'begin' | 'step' | 'good' | 'ok' | 'bad' | 'burn' | 'miss' | 'wait' | 'stage' | 'end5' | 'end3' | 'end1' | 'beat' | 'hint';
+type Lines = Record<Cue, string[]>;
+export const TALK: Record<string, Lines> = {
+  asha: {
+    hi: ['There you are, my dear. What shall we make today?', 'Come in, come in. The kitchen has been waiting for you.', 'You look hungry. Sit. No, wait, cook first.'],
+    begin: ['My mother taught me this one. Now I teach you.', 'Wash your hands, roll up your sleeves, and breathe.'],
+    step: ['Take your time, there is no train to catch.', 'Use your nose. It knows before the clock does.', 'Gently, like you are tucking in a baby.'],
+    good: ['Wah! Even my sister could not do it better, and she thinks she can.', 'That is it. You have good hands.', 'Lovely. I will pretend I taught you that.', 'See? You listened, and the food listened to you.'],
+    ok: ['Good enough to eat, and next time better.', 'It is all right, dear. I have served worse to guests.', 'Hmm. A little more patience and it will be perfect.'],
+    bad: ['Never mind. My first one went to the crows.', 'We learn, we wipe the counter, we go again.', 'Oh dear. Let us not tell your grandfather.'],
+    burn: ['Something is burning! Quick, quick!', 'Ah, the smoke has come to say hello.'], miss: ['You forgot something on the shelf, sweetheart.'], wait: ['Now we wait. This is when I tell stories.', 'Good food likes to be left alone for a while.'],
+    stage: ['A good place to rest. The rest will keep until you come back.'], hint: ['Come closer, I will whisper it to you.'],
+    end5: ['I am going to cry into my shawl. It is perfect.', 'Now you can cook this for your own grandchildren.'], end3: ['A proper home dinner. Eat it while it is hot.', 'I would ask for seconds, and I do not say that often.'], end1: ['We will eat it anyway, with plenty of pickle.', 'Every good cook has a day like this. Again tomorrow?'], beat: ['Better than last time! I noticed. Grandmothers notice.'],
+  },
+  bruno: {
+    hi: ['Good. You are on time. What is on the menu?', 'The stove is clean. Let us get it dirty.', 'Pick a dish. Then we do it properly.'],
+    begin: ['Read the recipe twice. Then we start.', 'Everything in its place before the flame goes on.'],
+    step: ['Eyes on the pan.', 'Clean as you go.', 'Commit to it. The food can smell doubt.'],
+    good: ['Yes! That goes on my pass.', 'Clean work. Again, just like that.', 'I have cooks with ten years who miss that.', 'Good. Remember how that felt.'],
+    ok: ['Acceptable. Not finished learning, but acceptable.', 'It works. Tighten it up next time.', 'Close. The difference is attention.'],
+    bad: ['No. But you know why, and that is the point.', 'We do not hide mistakes here. We fix them.', 'Stop, look at it, remember it. Next.'],
+    burn: ['Heat! Watch your heat!', 'Off the flame, now!'], miss: ['You are missing something. Check your station.'], wait: ['Resting is cooking too. Wipe your board.', 'Do not poke it. Sharpen a knife.'],
+    stage: ['Label it, cover it, put it away. We carry on when you are ready.'], hint: ['One hint. Write it on your hand.'],
+    end5: ['I would put this on my menu. With your name on it.', 'Perfect service. Take off your apron slowly, enjoy it.'], end3: ['Solid plate. The guest is happy, I am nearly happy.', 'Good cooking. Now do it ten more times.'], end1: ['This one we eat ourselves, at the back, standing up.', 'Even my worst day taught me something. What did yours?'], beat: ['You improved. That is the only score I care about.'],
+  },
+  honk: {
+    hi: ['HONK. That means welcome. Usually.', 'Oh good, hands. I have none, so you are doing the work.', 'What are we making? Say bread. Is it bread?'],
+    begin: ['I will be supervising from up here. It is a goose thing.', 'If you hear honking, look at the stove.'],
+    step: ['I am watching. With both eyes. One on each side.', 'Do it nicely or I will follow you around the park.', 'I would do it myself, but, you know. Wings.'],
+    good: ['Honk! That was the good honk.', 'Hmph. Fine. Excellent. Whatever.', 'I have seen pigeons do worse. Many pigeons.', 'That deserves a slow, dignified waddle.'],
+    ok: ['Medium honk.', 'I would eat it. I also eat grass, so think about that.', 'Passable. My feathers are only slightly ruffled.'],
+    bad: ['HONK. That was the other honk.', 'Even the ducks are laughing. The DUCKS.', 'We shall never speak of this. I will mention it daily.'],
+    burn: ['HONK HONK HONK! FIRE BIRD! NOT IN A GOOD WAY!', 'It is burning! I am honking! We are all doing our part!'], miss: ['You forgot something. I saw it. I said nothing. I am a goose.'], wait: ['Waiting. I once stood on one leg for six hours.', 'Do not open that. I will bite your ankle.'],
+    stage: ['You may go. I will guard it. I am very good at guarding.'], hint: ['Fine. One secret. Do not tell the swans.'],
+    end5: ['I am not crying. It is pond water.', 'Magnificent. I shall allow you to pat my head. Once.'], end3: ['A respectable plate. I would fly south for it.', 'Good. Now give me the crusts.'], end1: ['Bold. Confusing. Crunchy where it should not be.', 'I honk because I care.'], beat: ['Better than last time! Honk! That was a proud one!'],
+  },
+  leela: {
+    hi: ['Hi sweetheart! Did you eat? No? Good, we are cooking.', 'There is my favourite cook. What do you feel like?', 'I cleared the counter for you. Go on, make a mess.'],
+    begin: ['Tie your hair back and tell me about your day while we cook.', 'You have got this. I am right here.'],
+    step: ['Careful, that is hot. I know you know. Still.', 'Little steps. You are doing great.', 'Taste it! That is the cook\'s privilege.'],
+    good: ['Look at you! I need to take a picture.', 'That is exactly right. I am so proud.', 'I am telling everyone at work about this.', 'You did that all by yourself!'],
+    ok: ['That is really nice, love. Really.', 'Hey, it is coming along! Keep going.', 'A tiny bit off, and nobody will know but us.'],
+    bad: ['It is okay. Really. Nobody was born knowing this.', 'Remember when you could not ride a bike? Same thing.', 'Oops! We will laugh about it at dinner.'],
+    burn: ['Honey! The pan! The pan!', 'Open a window, love, it is getting smoky!'], miss: ['Did you grab everything? I think one thing is still in the cupboard.'], wait: ['While we wait, drink some water.', 'Perfect time to do two dishes. Just two!'],
+    stage: ['You can stop here if you have homework. I will cover it with a plate.'], hint: ['Of course I will help. That is my whole job.'],
+    end5: ['This is better than mine. Do not tell your aunt I said that.', 'Everybody to the table! Look what they made!'], end3: ['That is a real dinner, made by you. I love it.', 'I am having a second helping, and that is a fact.'], end1: ['I ate every bit. That is what mothers do.', 'Toast tonight, and we try again tomorrow. Deal?'], beat: ['You got so much better! I have goosebumps!'],
+  },
+  jax: {
+    hi: ['Yo. Kitchen is warm, music is on. What are we cooking?', 'My favourite regular. Pick a track. I mean a dish.', 'Street food rules: hot, fast, no fear.'],
+    begin: ['Set up your station like a deck. Everything in reach.', 'Deep breath. Then we drop it.'],
+    step: ['Stay loose, stay on tempo.', 'Listen to the sizzle, that is your beat.', 'Do not chase it. Let it come to you.'],
+    good: ['Ohhh, clean! Rewind that, I want to see it again.', 'That is a headliner move.', 'Smooth. You make it look easy.', 'Crowd goes wild. Crowd is me.'],
+    ok: ['Not bad. A bit off beat, still danceable.', 'Solid. We tighten the mix next round.', 'I would queue for that. A short queue.'],
+    bad: ['Okay, that was a remix nobody asked for.', 'Shake it off. Next track.', 'Record scratch. It happens to everybody.'],
+    burn: ['Too hot, too hot! Kill the flame!', 'That smoke machine is not part of the show!'], miss: ['Missing a track in your set. Check the shelf.'], wait: ['Break time. This is the ambient part.', 'Let it rest. Even the DJ gets a break.'],
+    stage: ['Intermission. Pick it up whenever, I saved your place.'], hint: ['Got you. Here is the cheat code.'],
+    end5: ['Standing ovation. Sell this from a truck and I will quit my job.', 'That is the anthem right there.'], end3: ['People are coming back for that one.', 'Good set. Good food. Good night.'], end1: ['Experimental. Very underground.', 'Every legend has a demo tape. That was yours.'], beat: ['New high score! You levelled up the whole sound!'],
+  },
+  pip: {
+    hi: ['Ah, my assistant! Which experiment shall we eat today?', 'The laboratory smells of butter. Excellent conditions.', 'Hypothesis: you will cook something wonderful.'],
+    begin: ['Goggles on, sleeves up, curiosity ready.', 'Measure first, taste later, write everything down.'],
+    step: ['Observe! The colour is data.', 'Heat is just energy looking for a job.', 'Small variables, big results.'],
+    good: ['Precise! I could publish that.', 'Reproducible, delicious, flawless.', 'The proteins are thrilled. So am I.', 'Eureka! And I do not even need a bathtub.'],
+    ok: ['Within the margin of error.', 'Interesting. Not wrong. Interesting.', 'A promising preliminary result.'],
+    bad: ['A failed experiment is still a result!', 'Fascinating. Let us not repeat it.', 'We have learned one way that does not work.'],
+    burn: ['Carbon! We are making carbon!', 'The browning reaction has left the building!'], miss: ['A reagent is missing from the bench.'], wait: ['Patience. Molecules are rearranging in there.', 'Nothing seems to happen. In truth, everything is happening.'],
+    stage: ['A natural stopping point. I shall label the sample.'], hint: ['Consulting my notes. Aha.'],
+    end5: ['Peer review complete: spectacular.', 'I am naming a dish after you. Possibly a planet.'], end3: ['Statistically significant deliciousness.', 'A sound result. I shall require a second sample.'], end1: ['We shall call it a control group.', 'Even penicillin was an accident. Do not eat this one, though.'], beat: ['Your improvement curve is beautiful. I may frame it.'],
+  },
+};
+const last: Record<string, string> = {};
+export function says(id: string, cue: Cue): string { const a = TALK[id]?.[cue] ?? TALK.asha[cue], k = id + cue; let s = a[Math.floor(Math.random() * a.length)]; if (a.length > 1 && s === last[k]) s = a[(a.indexOf(s) + 1) % a.length]; last[k] = s; return s; }

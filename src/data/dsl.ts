@@ -1,0 +1,22 @@
+/** Short helpers for writing recipes. See docs/ADDING-RECIPES.md */
+import type * as T from '../core/types';
+type O<S, K extends keyof S> = Omit<S, 'a' | 't' | 'say' | K>;
+export const I = (k: string, n: number, u: T.Unit, alt = '', o: Partial<T.Ing> = {}): T.Ing => ({ k, n, u, alt, ...o });
+export const measure = (t: string, say: string, items: T.Amt[], o: Partial<O<T.MeasureStep, 'items'>> = {}): T.MeasureStep => ({ a: 'measure', t, say, items, ...o });
+export const cut = (t: string, say: string, k: string, o: O<T.CutStep, 'k'>): T.CutStep => ({ a: 'cut', t, say, k, ...o });
+export const stove = (t: string, say: string, o: Omit<T.StoveStep, 'a' | 't' | 'say'>): T.StoveStep => ({ a: 'stove', t, say, ...o });
+export const griddle = (t: string, say: string, o: Omit<T.GriddleStep, 'a' | 't' | 'say'>): T.GriddleStep => ({ a: 'griddle', t, say, ...o });
+export const oven = (t: string, say: string, o: Omit<T.OvenStep, 'a' | 't' | 'say'>): T.OvenStep => ({ a: 'oven', t, say, ...o });
+export const mixIt = (t: string, say: string, how: T.MixHow, looks: string[], o: Partial<Omit<T.MixStep, 'a' | 't' | 'say' | 'how' | 'looks'>> = {}): T.MixStep => ({ a: 'mix', t, say, how, looks, ...o });
+export const stream = (t: string, say: string, o: Omit<T.StreamStep, 'a' | 't' | 'say'>): T.StreamStep => ({ a: 'stream', t, say, ...o });
+export const roll = (t: string, say: string, o: Omit<T.RollStep, 'a' | 't' | 'say'>): T.RollStep => ({ a: 'roll', t, say, ...o });
+export const spread = (t: string, say: string, o: Omit<T.SpreadStep, 'a' | 't' | 'say'>): T.SpreadStep => ({ a: 'spread', t, say, ...o });
+export const place = (t: string, say: string, o: Omit<T.PlaceStep, 'a' | 't' | 'say'>): T.PlaceStep => ({ a: 'place', t, say, ...o });
+export const shape = (t: string, say: string, o: Omit<T.ShapeStep, 'a' | 't' | 'say'>): T.ShapeStep => ({ a: 'shape', t, say, ...o });
+export const rest = (t: string, say: string, kind: T.RestStep['kind'], mins: number, o: Partial<Omit<T.RestStep, 'a' | 't' | 'say' | 'kind' | 'mins'>> = {}): T.RestStep => ({ a: 'rest', t, say, kind, mins, ...o });
+export const season = (t: string, say: string, o: Omit<T.SeasonStep, 'a' | 't' | 'say'>): T.SeasonStep => ({ a: 'season', t, say, ...o });
+export const eggs = (t: string, say: string, n: number, o: Partial<Omit<T.EggsStep, 'a' | 't' | 'say' | 'n'>> = {}): T.EggsStep => ({ a: 'eggs', t, say, n, ...o });
+export const layer = (t: string, say: string, o: Omit<T.LayerStep, 'a' | 't' | 'say'>): T.LayerStep => ({ a: 'layer', t, say, ...o });
+export const trace = (t: string, say: string, o: Omit<T.TraceStep, 'a' | 't' | 'say'>): T.TraceStep => ({ a: 'trace', t, say, ...o });
+export const S = (id: string, name: string, mins: number, steps: T.Step[], blurb = ''): T.Stage => ({ id, name, mins, steps, blurb });
+export const V = (id: string, name: string, blurb: string, stages: string[], buy: string[] = [], hide: string[] = []): T.Version => ({ id, name, blurb, stages, buy, hide });

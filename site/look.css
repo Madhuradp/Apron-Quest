@@ -1,0 +1,15 @@
+@font-face { font-family: 'Potta One'; font-display: swap; src: url('%TITLE_FONT%') format('woff2'); }
+@font-face { font-family: 'Zen Maru Gothic'; font-weight: 500; font-display: swap; src: url('%BODY_FONT%') format('woff2'); }
+@font-face { font-family: 'Zen Maru Gothic'; font-weight: 700; font-display: swap; src: url('%BOLD_FONT%') format('woff2'); }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #ffe08a; color: #1d2450; font: 500 17px/1.6 'Zen Maru Gothic', ui-rounded, system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+header { background: #2446a6; padding: 14px 22px 20px; background-image: repeating-linear-gradient(90deg, #fff 0 10px, transparent 10px 16px); background-size: 100% 2px; background-repeat: no-repeat; background-position: 0 calc(100% - 7px); }
+header a { display: inline-flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font: 400 1.35rem/1.2 'Potta One', system-ui, sans-serif; }
+header img { width: 40px; height: 40px; border-radius: 10px; }
+main { max-width: 700px; margin: 0 auto; padding: 34px 22px 64px; }
+h1, h2 { font-family: 'Potta One', system-ui, sans-serif; font-weight: 400; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 2.8rem); } h2 { font-size: 1.35rem; margin-top: 34px; }
+p { margin: 10px 0 0; text-wrap: pretty; } ul { margin: 10px 0 0; padding-left: 1.2em; } li { margin-top: 6px; }
+a { color: #1b3580; text-decoration-thickness: 2px; text-underline-offset: 3px; } :focus-visible { outline: 3px solid #1d2450; outline-offset: 3px; border-radius: 6px; } header a:focus-visible { outline-color: #fff; }
+.go { display: inline-block; margin-top: 26px; padding: 13px 26px; border-radius: 14px; border: 2.5px solid #9c2411; box-shadow: 0 3px 0 #9c2411; background: #d33a20; color: #fff; font-weight: 700; text-decoration: none; }
+.when { margin-top: 38px; font-size: 0.9rem; color: #4b5178; }

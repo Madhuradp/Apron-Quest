@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Apron Quest</title>
+    <meta name="claude:search" content="Apron Quest is a cooking game for practising real recipes. Pick one of 72 dishes in a warm, hand-painted 3D kitchen, measure, chop, knead, fry, pipe, bake and decorate by hand on screen, and get a score with an honest list of what went wrong. Players choose an instructor and a pet that describes how the food smells, looks and feels, save recipes, track progress and unlock mascots, aprons and hats." />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="A cooking game that teaches real recipes. Measure, chop, knead, fry, bake and decorate, and see what your mistakes do to the dish." />
+    <meta name="theme-color" content="#2446a6" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <style>.first { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px; text-align: center; background: #ffe08a; color: #1d2450; font: 500 17px/1.5 ui-rounded, system-ui, sans-serif; } .first b { font-size: 2.1rem; line-height: 1.1; }</style>
+    <script>
+      /* If the game cannot start, say so, and try again by itself when the file that was missing is back. */
+      addEventListener('error', function (e) {
+        var say = document.querySelector('.first span'), t = e.target, file = t && t !== window && (t.src || t.href), k = 'aq:again';
+        if (!say || /\.(svg|png|webmanifest)$/.test(file || '')) return;
+        say.innerHTML = file ? 'The kitchen did not load. Check your connection, then <a href="./">try again</a>.' : 'This browser could not open the kitchen. Update it, or try a newer one.';
+        if (file) setTimeout(function () { try { if (Date.now() - (+sessionStorage.getItem(k) || 0) < 60000) return; fetch(file, { cache: 'reload' }).then(function (r) { if (r.ok) { sessionStorage.setItem(k, Date.now()); location.reload(); } }, function () {}); } catch (x) { /* storage blocked */ } }, 3000);
+      }, true);
+    </script>
+  </head>
+  <body>
+    <div id="app"><div class="first"><img src="./icons/icon.svg" width="92" height="92" alt="" /><b>Apron Quest</b><span>Learn real recipes by cooking them on screen</span></div></div>
+    <noscript>Apron Quest is a game, and it needs JavaScript. Turn it on in the browser settings, then open this page again.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
