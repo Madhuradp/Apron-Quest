@@ -1,10 +1,119 @@
+<div align="center">
+
+<img src="public/share.jpg" width="100%" alt="Apron Quest: Miso the cat and Biscuit the puppy in a painted kitchen, with a bowl of ramen and an omurice">
+
 # Apron Quest
 
-A cooking game that teaches real recipes. You weigh, chop, knead, fry, pipe, bake and decorate by hand in a warm, hand-painted 3D kitchen, in a phone or computer browser. Every amount, time and temperature is a real one, and so are the mistakes. A pet can keep you company and tell you what the food smells, looks, feels and sounds like at that very moment. When you know a dish, **Cook it for real** takes it to your own stove, with a shopping list, one big step at a time, real timers and reminders of what went wrong in practice.
+**A cosy little kitchen where you learn real recipes by cooking them yourself.**
 
-## Play it
+Chop, knead, fry, pipe and bake with your own hands. Burn the garlic, and the dish remembers. 🧄🔥
 
-**The quick way:** double-click `Play Apron Quest.html`. It opens in your browser and needs no internet and no installation. The file is about 9 MB, so give it a few seconds the first time.
+### [🍳 Come in and cook something](https://apron-quest.onrender.com)
+
+Free, in your browser, on a phone or a computer. Nothing to install.
+
+</div>
+
+---
+
+## Welcome to the kitchen 🏡
+
+Grandma Asha is already here, and the kettle is on. Tell her how much time you have and she will find you something to make, or press **Surprise me** and see what happens.
+
+<img src="docs/screenshots/kitchen.webp" width="100%" alt="The home kitchen with the cat, the puppy, and the question: What shall we make today?">
+
+## How a dish comes together 🥢
+
+<table>
+<tr>
+<td align="center" width="33%"><img src="docs/screenshots/recipe.webp" width="250" alt="The recipe page for shoyu chicken ramen"><br><b>1. Pick a dish</b><br>Cook everything from scratch, or take a shortcut on a weeknight.</td>
+<td align="center" width="33%"><img src="docs/screenshots/pets.webp" width="250" alt="Choosing a pet before cooking"><br><b>2. Bring a friend</b><br>A pet can keep you company. Or cook in peace, that is lovely too.</td>
+<td align="center" width="33%"><img src="docs/screenshots/cooking-cut.webp" width="250" alt="Slicing ginger while Pepper the parrot talks about the smell"><br><b>3. Use your hands</b><br>Every amount, time and temperature is a real one.</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td align="center" width="33%"><img src="docs/screenshots/cooking-pizza.webp" width="250" alt="Placing mozzarella on a pizza"><br><b>4. Make it yours</b><br>Your toppings land where you put them.</td>
+<td align="center" width="33%"><img src="docs/screenshots/cooking-jalebi.webp" width="250" alt="Jalebi spirals frying in hot oil"><br><b>5. Watch and listen</b><br>Too hot, too long, too soon: the food will show you.</td>
+<td align="center" width="33%"><img src="docs/screenshots/results.webp" width="250" alt="The results page with a score of 100 for an omurice"><br><b>6. Ta-da!</b><br>See your dish, your score, and how to do better next time.</td>
+</tr>
+</table>
+
+When you know a dish, **Cook it for real** takes it to your own stove, with a shopping list, real timers, and gentle reminders of what went wrong in practice.
+
+## 72 dishes to fall in love with 🍜
+
+From a quick masala chai to a slow bowl of ramen, on 17 shelves such as *Fun to make*, *Comfort food*, *Indian kitchen* and *Festival sweets*.
+
+<table>
+<tr>
+<td align="center"><img src="src/assets/dish/ramen.webp" width="150" alt="Shoyu ramen"><br>Shoyu ramen</td>
+<td align="center"><img src="src/assets/dish/omurice.webp" width="150" alt="Omurice"><br>Omurice</td>
+<td align="center"><img src="src/assets/dish/pani-puri.webp" width="150" alt="Pani puri"><br>Pani puri</td>
+<td align="center"><img src="src/assets/dish/margherita-pizza.webp" width="150" alt="Pizza Margherita"><br>Pizza Margherita</td>
+<td align="center"><img src="src/assets/dish/takoyaki.webp" width="150" alt="Takoyaki"><br>Takoyaki</td>
+</tr>
+<tr>
+<td align="center"><img src="src/assets/dish/jalebi.webp" width="150" alt="Jalebi"><br>Jalebi</td>
+<td align="center"><img src="src/assets/dish/khachapuri.webp" width="150" alt="Khachapuri"><br>Khachapuri</td>
+<td align="center"><img src="src/assets/dish/masala-dosa.webp" width="150" alt="Masala dosa"><br>Masala dosa</td>
+<td align="center"><img src="src/assets/dish/souffle-pancakes.webp" width="150" alt="Soufflé pancakes"><br>Soufflé pancakes</td>
+<td align="center"><img src="src/assets/dish/gingerbread.webp" width="150" alt="Gingerbread people"><br>Gingerbread people</td>
+</tr>
+</table>
+
+<img src="docs/screenshots/recipes.webp" width="100%" alt="The recipes page with its shelves and dish cards">
+
+## Meet everyone 🐾
+
+**The cooks.** You start as Miso the cat, and nine more friends move in as you play.
+
+<img src="docs/screenshots/mascots.webp" width="100%" alt="Ten mascots: Miso, Bao, Radish, Pickle, Dumpling, Paprika, Laddoo, Sorbet, Masala and Ember">
+
+**The instructors.** They all teach the same recipes, each in their own way: Grandma Asha, Chef Bruno, Madame Honk, Mom, Jax and Dr. Pip.
+
+<img src="docs/screenshots/instructors.webp" width="100%" alt="Six instructors: Grandma Asha, Chef Bruno, Madame Honk, Mom, Jax and Dr. Pip">
+
+**The pets.** They never tell you what to do. They just notice things, because cooking is also about smell, colour, texture and time.
+
+| Pet | What they notice |
+| --- | --- |
+| 🐶 **Biscuit** the puppy | Smells everything first |
+| 🦜 **Pepper** the parrot | Sees every shade of gold |
+| 🐹 **Mochi** the hamster | Knows soft from crisp from chewy |
+| 🐢 **Tock** the tortoise | Always knows what time it is |
+| 🦎 **Saffron** the gecko | Feels heat and hears every sizzle |
+| 🦉 **Nutmeg** the owl | Knows where every dish comes from |
+
+## Dress up, you earned it 🎀
+
+<table>
+<tr>
+<td width="38%"><img src="docs/screenshots/wardrobe.webp" width="260" alt="The wardrobe, with Miso the cat in a blue gingham apron"></td>
+<td>
+
+The more you cook, the more your wardrobe fills up: aprons with lemons, strawberries and galaxies, a toast hat, a cooking pot to wear on your head.
+
+Some things are only won by brave mistakes. There is an apron for people who burn things. 🖤
+
+**Three ways to cook**
+
+- **Learn** shows you everything.
+- **Practice** shows only the step names.
+- **From memory** asks *you* what comes next.
+
+</td>
+</tr>
+</table>
+
+---
+
+# For the people behind the counter 🛠️
+
+## Run it yourself
+
+**The quick way:** double-click `Play Apron Quest.html`. It needs no internet and no installation. The file is about 9 MB, so give it a few seconds the first time.
 
 **The builder's way:** install [Node.js](https://nodejs.org) 22 or newer, open a terminal in this folder, and run:
 
@@ -13,11 +122,12 @@ npm install
 npm run dev
 ```
 
-Open the "Local" address it prints. To play on your phone, connect the phone to the same Wi-Fi and open the "Network" address. When you save a file, the game updates by itself.
+Open the "Local" address it prints. To play on your phone, connect it to the same Wi-Fi and open the "Network" address. When you save a file, the game updates by itself.
 
-**For everyone else:** upload the `website` folder, and anyone can play from a link. `docs/WEBSITE.md` shows how.
+**Putting it online:** the game is live on Render, which builds the newest version after every push to `main`. `docs/WEBSITE.md` has notes on other places to host it.
 
-## Commands
+<details>
+<summary><b>Commands</b></summary>
 
 | Command | What it does |
 | --- | --- |
@@ -27,7 +137,10 @@ Open the "Local" address it prints. To play on your phone, connect the phone to 
 | `npm run build` | Makes the website in the `website` folder, ready to upload or to wrap for the app stores |
 | `npm run build:single` | Makes one file, `dist-single/index.html`. Rename it to `Play Apron Quest.html` to refresh the double-click version |
 
-## Where things are
+</details>
+
+<details>
+<summary><b>Where things are</b></summary>
 
 | Folder | What is in it |
 | --- | --- |
@@ -54,21 +167,33 @@ Open the "Local" address it prints. To play on your phone, connect the phone to 
 | `site`, `site.json` | The parts only the public website has: privacy page, "not found" page, offline play, web address and contact |
 | `website` | The finished website. Do not edit it by hand, because `npm run build` makes it again |
 
-## How scoring works
+</details>
+
+<details>
+<summary><b>How scoring works</b></summary>
 
 Each step gives points for measuring, timing and heat, technique, or presentation. Following the recipe is scored across the whole dish: taking the right ingredients, doing steps in order, and not asking for hints. One serious mistake, like burning the garlic, also costs points from the final score, because at home it would spoil the dish too.
 
 There are three ways to cook each recipe. **Learn** shows everything. **Practice** shows only step names, and hints cost points. **From memory** asks what comes next and hides the amounts. The harder ways earn more stitches.
 
-## Painted or realistic
+</details>
+
+<details>
+<summary><b>Painted or realistic food</b></summary>
 
 The food is hand-painted by default. On the You screen, **Food style** switches to the realistic look. Both looks share the same 3D food, so a new recipe gets both. The card pictures come from `/tools/photo.html`, see `docs/ADDING-RECIPES.md`.
 
-## Slow phones
+</details>
+
+<details>
+<summary><b>Slow phones</b></summary>
 
 The game watches how fast it draws. When a phone struggles, it first drops the lens blur, then the soft shade, then a few pixels. A device that cannot show 3D smoothly gets hand-drawn pictures and the same rules. On the You screen, **Pictures while you cook** sets this by hand: Automatic, Best, Light or Drawn.
 
-## Accounts, for now
+</details>
+
+<details>
+<summary><b>Accounts, for now</b></summary>
 
 Sign-up works, but accounts and progress live in the browser on one device. The website can go online like this, and the You screen tells players so. There are two ways to move between devices:
 
@@ -77,6 +202,16 @@ Sign-up works, but accounts and progress live in the browser on one device. The 
 
 For progress that follows every player from phone to laptop, you need a log-in service and an online database. The places to change are marked `CLOUD` in `src/core/store.ts`, and `src/core/cloud.ts` already does the syncing and only needs three small functions for your database. See `docs/APP-STORES.md`.
 
-## Credits
+</details>
+
+Want to add a dish? Start with [`docs/ADDING-RECIPES.md`](docs/ADDING-RECIPES.md).
+
+## Credits 💛
 
 The game uses open-source sounds, scans and software. `CREDITS.md` lists them all. One licence (Google Scanned Objects, CC BY 4.0) asks for a visible credit, which is on the You screen. Keep it there when you publish.
+
+<div align="center">
+
+**Now wash your hands, roll up your sleeves, and [go cook something](https://apron-quest.onrender.com).** 🥘
+
+</div>
