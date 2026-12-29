@@ -157,6 +157,18 @@ anchovies | Very strong. They vanish and leave only flavour behind. | Salt and n
 tofu | Raw beans, very faint. | Toast. | Cool and wobbly.
 kidneybeans | Dusty when dry, earthy when cooked. | Warm and nutty, like roast chestnuts. | Skin like polished wood.
 blackbeans | Earthy. | Deep and a little like cocoa. | Small, shiny and slippery.
+quinoa | Dusty, like a hay loft. | Warm and nutty. | Tiny beads that roll away.
+redlentils | Dry and peppery. | Earthy and sweet. | Smooth little discs.
+sprouts | Green and fresh, like a cut pea. | Like peas from a garden. | They snap.
+chia | Nothing at all. | - | Slippery once it is wet.
+ragiflour | Earthy, like rain on red soil. | Toasted, a little like cocoa. | Finer than sand.
+sweetpotato | Like carrot, but sleepier. | Caramel. | Heavy and firm.
+beetroot | Like a garden after rain. | Sweet earth. | Rough skin, and then pink fingers.
+redcabbage | Peppery and cool. | Sweet and a bit cabbagey. | It squeaks.
+broccoli | Fresh and green. | Nutty at the tips. | Tiny bumps, like moss.
+pepperyellow | Sweet and grassy. | Sweet smoke. | Smooth as glass.
+pomegranate | Sharp and red. | - | Each one pops.
+kiwi | Sour and tropical. | - | Fuzzy outside and slippery inside.
 cauliflower | Mild and milky. | Nutty at the edges, once it browns. | It breaks with a dry squeak.
 penne | Hardly anything. | Warm wheat. | Little ridges, like a comb.
 baguette | A bakery at seven in the morning. | Toast. | The crust crackles when you squeeze it.

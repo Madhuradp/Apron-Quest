@@ -320,3 +320,9 @@ input::placeholder, textarea::placeholder { color: #6a6f90; opacity: 1; }
 .scene3 .gl { opacity: 0; transition: opacity .35s; } .scene3.on .gl { opacity: 1; } .scene3 .hud3 { pointer-events: none; }
 .scene3::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(120% 95% at 46% 42%, transparent 55%, rgba(24, 12, 6, .38)); }
 .foodpic { display: inline-block; flex: none; background-repeat: no-repeat; }
+
+.goodfor { display: grid; gap: 12px; } .gooddish { display: grid; grid-template-columns: 26px 1fr; gap: 9px; line-height: 1.45; max-width: 62ch; font-weight: 700; } .gooddish svg { width: 26px; height: 26px; color: #3f7a2a; } .goodfor ul { display: grid; gap: 12px; } .goodfor li { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; row-gap: 2px; align-items: baseline; line-height: 1.4; max-width: 62ch; } .goodfor li em { font-style: normal; font-weight: 700; font-size: 0.95rem; color: #2f6420; } .goodfor li span { grid-column: 1 / -1; } .goodfor summary { cursor: pointer; padding: 8px 0; font-weight: 700; } .goodfor details p { max-width: 62ch; line-height: 1.45; margin-top: 6px; }
+@media (min-width: 900px) { .goodfor ul { grid-template-columns: 1fr 1fr; gap: 16px 28px; } }
+@media (max-height: 520px) and (min-width: 640px) { .palgrid { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+.palmenu .tal { grid-column: 1 / -1; }
+@media (min-width: 900px) and (min-height: 521px) { .palgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

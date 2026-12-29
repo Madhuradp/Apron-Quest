@@ -15,6 +15,7 @@ import { brushed, china, enamel, glass, mesh, plain, steel, turned, wood } from 
 import { whole } from './whole3';
 import './dish3c';
 import './dish3d';
+import './dish3e';
 
 const TAU = Math.PI * 2, lathe = (p: [number, number][], m: T.Material, n = 60) => mesh(turned(p, 96, n), m);
 /** icing sugar, cocoa, salt: many tiny grains */
@@ -91,6 +92,6 @@ export function dish3(id: string, look: Look): Dish { const K = new Kit(look, id
 const TABLE: Record<string, 'wood' | 'dark'> = { 'masala-noodles': 'wood', 'bombay-toastie': 'wood', 'egg-bhurji': 'dark', quesadilla: 'wood', 'garlic-bread': 'dark', poha: 'wood', 'paneer-butter-masala': 'dark', 'rajma-chawal': 'wood', 'dal-tadka': 'dark', 'gobi-manchurian': 'wood', 'hakka-noodles': 'dark', 'paneer-tikka': 'wood', 'chana-masala': 'wood', 'summer-rolls': 'wood', 'smoothie-bowl': 'wood', 'bean-chilli': 'wood', shakshuka: 'wood', 'mushroom-risotto': 'wood', ratatouille: 'wood', 'chicken-biryani': 'wood', ramen: 'dark', 'butter-chicken': 'wood', 'palak-paneer': 'wood', 'masala-dosa': 'wood', 'aloo-paratha': 'wood', 'masala-chai': 'wood', 'mango-lassi': 'wood', 'margherita-pizza': 'dark', 'smash-burger': 'wood', maki: 'wood', gyoza: 'wood', 'chicken-tacos': 'wood', pancakes: 'wood', focaccia: 'dark', cupcakes: 'wood', 'choc-chip-cookies': 'wood', 'hot-chocolate': 'wood', bibimbap: 'dark', 'katsu-curry': 'wood', onigiri: 'wood', paella: 'wood', 'jollof-rice': 'wood', pho: 'dark', 'french-onion-soup': 'wood', falafel: 'wood', empanadas: 'wood', khachapuri: 'dark', takoyaki: 'dark', pretzels: 'wood', churros: 'wood', 'bubble-tea': 'wood', gingerbread: 'wood', 'pani-puri': 'wood', jalebi: 'wood', 'gajar-halwa': 'wood', 'pav-bhaji': 'dark', 'fish-and-chips': 'wood', 'bacon-eggs': 'wood' };
 export const dishPlace = (id: string) => TABLE[id] ?? 'cloth';
 /** these come to the table cold or just warm, so no steam */
-export const COLD = /salad|lassi|black-forest|tiramisu|brulee|sticky|maki|cupcakes|cookies|brownies|banana|bubble|guacamole|onigiri|pani-puri|baklava|gingerbread|summer-rolls|smoothie|crazy-cake/;
+export const COLD = /salad|lassi|black-forest|tiramisu|brulee|sticky|maki|cupcakes|cookies|brownies|banana|bubble|guacamole|onigiri|pani-puri|baklava|gingerbread|summer-rolls|smoothie|crazy-cake|hummus|sprouts|greek|chia|lollies/;
 export const hasDish3 = (id: string) => id in DISH3;
 void brushed; void enamel; void wood; void mound; void softEgg; void paste;

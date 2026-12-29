@@ -5,6 +5,7 @@ import { clamp } from '../core/util';
 import { bake, pan3, scatter, tin } from './bake3';
 import { Kit, V3, deep, rosette3, sheen } from './dish3';
 import { ITEMS, pileOf } from './dish3c';
+import { boat } from './dish3e';
 import { manGeo } from './rope';
 import { cherryOn, dish3, forest, grit, marsh, pizza, puck, shavings, swirl3 } from './dish3b';
 import { hasPiece, piece, pieceMat, ramp } from './foods3';
@@ -115,7 +116,10 @@ export class Place3 {
     else if (on === 'focaccia') { b.add(pan3((a) => rect(4.75, 3.45, 9)(a), 0.9, tin(), 0.02, 0.03, 0.14)); const g = slab(rect(4.55, 3.25, 7), 0.5, { seg: 130, rings: 46, soft: 0.06, bottom: false, top: (x, z, k) => 0.36 * (1 - k ** 6) + 0.1 * (fbm3(x * 1.1, z * 1.1, 3, 3) - 0.5) }); this.dough = g; b.add(mesh(g, M(['#f1e2bd', '#ecdab0'], { rough: 0.45, wet: 0.4, bump: 0.3, sss: 0.6 }), { at: [0, 0.42, 0] })); this.plane = 1.0; this.view = { box: [9.8, 1.2, 7.4], pitch: 52, at: [0, 0.6, 0], yaw: 0 }; }
     else if (on === 'nori') { matAndNori(b, true); this.plane = 0.45; this.view = { box: [9, 0.8, 9.2], pitch: 60, at: [0, 0.2, 0], yaw: 0 }; }
     else if (on === 'spiral') { const d = dish3('ratatouille', { ...look, bare: ['spiral', 'thyme'] }); b.add(d.g); this.plane = 1.15; this.view = { box: d.box, pitch: 58, at: d.at, yaw: 0 }; }
+    if (on === 'tray' && rid === 'stuffed-peppers') { const C = [['#d83420', '#c42c18'], ['#f2b81c', '#e8a818'], ['#62a43a', '#5a9434']]; [-2.7, 0, 2.7].forEach((x, i) => [-1.25, 1.35].forEach((z, j) => { const q = boat(K, C[(i + j) % 3], i * 2 + j); q.position.set(x, 0.2, z); q.rotation.y = 0.12 * (i - 1) + 1.57; q.scale.set(0.98, 0.72, 0.98); b.add(q); })); }
     this.H = new Heights(r).read(b);
+    /* the vegetables that had a head start */
+    if (on === 'tray' && rid === 'salmon-traybake') for (const [k, n] of [['pepperred', 17], ['pepperyellow', 17], ['redonion', 14]] as const) if (has(k)) b.add(scatter(k, n, (_, q) => [(q() - 0.5) * 7.6, 0.24, (q() - 0.5) * 6.2], 0.9, { s: 0.85, seed: n + k.length, wet: 0.6 }));
     /* the sticks go in afterwards, so that the pieces sit round them and not on top of them */
     if (on === 'tray' && rid === 'paneer-tikka') for (const z of [-1.2, 1.3]) b.add(mesh(sweep((t) => [-4.3 + t * 8.6, 0.44, z], (t) => { const q = 0.055 * Math.min(1, (1 - t) * 14 + 0.12); return [q, q]; }, 40, 8), M(['#dcbb82', '#c99d5c'], { rough: 0.7, wet: 0, bump: 0.3, kind: 3 })));
   }

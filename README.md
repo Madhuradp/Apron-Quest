@@ -42,9 +42,9 @@ Grandma Asha is already here, and the kettle is on. Tell her how much time you h
 
 When you know a dish, **Cook it for real** takes it to your own stove, with a shopping list, real timers, and gentle reminders of what went wrong in practice.
 
-## 90 dishes to fall in love with 🍜
+## 102 dishes to fall in love with 🍜
 
-From a quick masala chai to a slow bowl of ramen, on 20 shelves such as *Fun to make*, *Comfort food*, *Indian kitchen* and *Festival sweets*. New cooks can start with *First kitchen*, which is cheap, simple and hard to get wrong. *Vegetarian* and *Vegan* have shelves of their own.
+From a quick masala chai to a slow bowl of ramen, on 22 shelves such as *Fun to make*, *Comfort food*, *Indian kitchen* and *Festival sweets*. New cooks can start with *First kitchen*, which is cheap, simple and hard to get wrong. *Vegetarian* and *Vegan* have shelves of their own, *Good for you* is full of plants, beans and whole grains, and *Rainbow plates* puts as many colours as possible on one plate.
 
 <table>
 <tr>
@@ -68,7 +68,16 @@ From a quick masala chai to a slow bowl of ramen, on 20 shelves such as *Fun to 
 <td align="center"><img src="src/assets/dish/hakka-noodles.webp" width="150" alt="Hakka noodles"><br>Hakka noodles</td>
 <td align="center"><img src="src/assets/dish/crazy-cake.webp" width="150" alt="Crazy chocolate cake"><br>Crazy chocolate cake</td>
 </tr>
+<tr>
+<td align="center"><img src="src/assets/dish/rainbow-bowl.webp" width="150" alt="Rainbow quinoa bowl"><br>Rainbow quinoa bowl</td>
+<td align="center"><img src="src/assets/dish/pink-pasta.webp" width="150" alt="Princess pink pasta"><br>Princess pink pasta</td>
+<td align="center"><img src="src/assets/dish/chia-pudding.webp" width="150" alt="Traffic light chia pudding"><br>Traffic light chia pudding</td>
+<td align="center"><img src="src/assets/dish/stuffed-peppers.webp" width="150" alt="Stuffed rainbow peppers"><br>Stuffed rainbow peppers</td>
+<td align="center"><img src="src/assets/dish/rainbow-lollies.webp" width="150" alt="Rainbow fruit lollies"><br>Rainbow fruit lollies</td>
+</tr>
 </table>
+
+Every recipe page also has a small section called **What is good in it**: what the main ingredients do for you, in plain words, with links to the WHO, the NHS and Harvard Health. No calories, no forbidden food.
 
 <img src="docs/screenshots/recipes.webp" width="100%" alt="The recipes page with its shelves and dish cards">
 
@@ -90,6 +99,7 @@ From a quick masala chai to a slow bowl of ramen, on 20 shelves such as *Fun to 
 | 🦜 **Pepper** the parrot | Sees every shade of gold |
 | 🐹 **Mochi** the hamster | Knows soft from crisp from chewy |
 | 🐢 **Tock** the tortoise | Always knows what time it is |
+| 🦔 **Fig** the hedgehog | What the food does for you. Fig reads labels for fun |
 | 🦎 **Saffron** the gecko | Feels heat and hears every sizzle |
 | 🦉 **Nutmeg** the owl | Knows where every dish comes from |
 
@@ -154,14 +164,15 @@ Open the "Local" address it prints. To play on your phone, connect it to the sam
 | `src/data/recipes` | All the recipes, in plain text. Start here. See `docs/ADDING-RECIPES.md` |
 | `src/data/index.ts` | The list of recipes and shelves |
 | `src/data/dialogue.ts` | What each instructor says |
-| `src/data/pets.ts`, `src/data/senses` | The pets and what they notice. `senses/one.ts` to `four.ts` hold a few plain-text notes for each recipe step, `senses/know.ts` what single ingredients smell and feel like |
+| `src/data/pets.ts`, `src/data/senses` | The pets and what they notice. `senses/one.ts` to `six.ts` hold a few plain-text notes for each recipe step, `senses/know.ts` what single ingredients smell and feel like |
+| `src/data/health.ts` | What each ingredient and each dish is good for, with the sources |
 | `src/data/rewards.ts` | Mascots, aprons, hats and extras, and how each one is unlocked |
 | `src/play/acts` | The cooking activities: measure, cut, stove, griddle, oven, mix, roll, shape, spread, pipe and draw, decorate |
 | `src/play/Cook.tsx` | Runs one cooking session from the pantry to the score |
 | `src/core/score.ts` | How scores and mistakes work |
 | `src/core/store.ts` | Players, saved progress, sign-up and log-in |
 | `src/core/cloud.ts` | Keeps a phone and a computer in step when there is an online database |
-| `src/three` | The 3D world: `stage.ts` (light), `brush.ts` (the hand-painted look), `lens.ts` (lens blur and soft shade), `mat.ts` (how food looks raw, cooked, browned and burnt), the pans, the tools, the hand, and the finished dishes in `dish3.ts`, `dish3b.ts`, `dish3c.ts` and `dish3d.ts` |
+| `src/three` | The 3D world: `stage.ts` (light), `brush.ts` (the hand-painted look), `lens.ts` (lens blur and soft shade), `mat.ts` (how food looks raw, cooked, browned and burnt), the pans, the tools, the hand, and the finished dishes in `dish3.ts`, `dish3b.ts`, `dish3c.ts`, `dish3d.ts` and `dish3e.ts` |
 | `src/assets` | Dish pictures (`dish` painted, `photo` realistic), ingredient pictures, the kitchen pictures, wood, cloth and marble, and the sounds |
 | `src/core/foodsound.ts` | What each ingredient sounds like (powder, grain, leaf, thin or thick liquid) for pouring, spooning, chopping, mixing and frying. Change a food's sound here |
 | `src/core/sound.ts` | Plays the recordings. They are in `src/assets/sound`, with their positions and loudness in `map.json` |
