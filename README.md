@@ -42,9 +42,9 @@ Grandma Asha is already here, and the kettle is on. Tell her how much time you h
 
 When you know a dish, **Cook it for real** takes it to your own stove, with a shopping list, real timers, and gentle reminders of what went wrong in practice.
 
-## 72 dishes to fall in love with 🍜
+## 90 dishes to fall in love with 🍜
 
-From a quick masala chai to a slow bowl of ramen, on 17 shelves such as *Fun to make*, *Comfort food*, *Indian kitchen* and *Festival sweets*.
+From a quick masala chai to a slow bowl of ramen, on 20 shelves such as *Fun to make*, *Comfort food*, *Indian kitchen* and *Festival sweets*. New cooks can start with *First kitchen*, which is cheap, simple and hard to get wrong. *Vegetarian* and *Vegan* have shelves of their own.
 
 <table>
 <tr>
@@ -60,6 +60,13 @@ From a quick masala chai to a slow bowl of ramen, on 17 shelves such as *Fun to 
 <td align="center"><img src="src/assets/dish/masala-dosa.webp" width="150" alt="Masala dosa"><br>Masala dosa</td>
 <td align="center"><img src="src/assets/dish/souffle-pancakes.webp" width="150" alt="Soufflé pancakes"><br>Soufflé pancakes</td>
 <td align="center"><img src="src/assets/dish/gingerbread.webp" width="150" alt="Gingerbread people"><br>Gingerbread people</td>
+</tr>
+<tr>
+<td align="center"><img src="src/assets/dish/bombay-toastie.webp" width="150" alt="Bombay masala toastie"><br>Bombay masala toastie</td>
+<td align="center"><img src="src/assets/dish/paneer-butter-masala.webp" width="150" alt="Paneer butter masala"><br>Paneer butter masala</td>
+<td align="center"><img src="src/assets/dish/summer-rolls.webp" width="150" alt="Summer rolls"><br>Summer rolls</td>
+<td align="center"><img src="src/assets/dish/hakka-noodles.webp" width="150" alt="Hakka noodles"><br>Hakka noodles</td>
+<td align="center"><img src="src/assets/dish/crazy-cake.webp" width="150" alt="Crazy chocolate cake"><br>Crazy chocolate cake</td>
 </tr>
 </table>
 
@@ -154,7 +161,7 @@ Open the "Local" address it prints. To play on your phone, connect it to the sam
 | `src/core/score.ts` | How scores and mistakes work |
 | `src/core/store.ts` | Players, saved progress, sign-up and log-in |
 | `src/core/cloud.ts` | Keeps a phone and a computer in step when there is an online database |
-| `src/three` | The 3D world: `stage.ts` (light), `brush.ts` (the hand-painted look), `lens.ts` (lens blur and soft shade), `mat.ts` (how food looks raw, cooked, browned and burnt), the pans, the tools, the hand, and the finished dishes in `dish3.ts`, `dish3b.ts` and `dish3c.ts` |
+| `src/three` | The 3D world: `stage.ts` (light), `brush.ts` (the hand-painted look), `lens.ts` (lens blur and soft shade), `mat.ts` (how food looks raw, cooked, browned and burnt), the pans, the tools, the hand, and the finished dishes in `dish3.ts`, `dish3b.ts`, `dish3c.ts` and `dish3d.ts` |
 | `src/assets` | Dish pictures (`dish` painted, `photo` realistic), ingredient pictures, the kitchen pictures, wood, cloth and marble, and the sounds |
 | `src/core/foodsound.ts` | What each ingredient sounds like (powder, grain, leaf, thin or thick liquid) for pouring, spooning, chopping, mixing and frying. Change a food's sound here |
 | `src/core/sound.ts` | Plays the recordings. They are in `src/assets/sound`, with their positions and loudness in `map.json` |

@@ -5,7 +5,7 @@ import type { Amt, Recipe, Step } from '../src/core/types';
 import { amtKey, uses } from '../src/core/units';
 import { CATS, RECIPES } from '../src/data';
 
-const dishes3 = readFileSync('src/three/dish3.ts', 'utf8') + readFileSync('src/three/dish3b.ts', 'utf8') + (existsSync('src/three/dish3c.ts') ? readFileSync('src/three/dish3c.ts', 'utf8') : '');
+const dishes3 = readFileSync('src/three/dish3.ts', 'utf8') + readFileSync('src/three/dish3b.ts', 'utf8') + readFileSync('src/three/dish3c.ts', 'utf8') + readFileSync('src/three/dish3d.ts', 'utf8');
 const bad: string[] = [], warn: string[] = []; const n = (a: Amt) => (typeof a === 'string' ? null : a[1]);
 const keysOf = (s: Step): string[] => { const o: any = s, k: string[] = [...uses(s).map(amtKey)]; for (const f of ['k', 'oil', 'fat'] as const) if (typeof o[f] === 'string') k.push(o[f]); if (o.also) k.push(...o.also); if (o.with) k.push(...o.with); if (o.bits) k.push(...o.bits.filter((b: string) => !FOODS[b])); if (o.only) k.push(...o.only); if (o.ings) k.push(...o.ings); if (o.ladle) k.push(o.ladle.k); if (s.a === 'layer') for (const q of Object.values(s.opts)) if (q.k) k.push(q.k); if (s.a === 'place') k.push(...s.items.map((i) => i.k).filter((x) => !x.startsWith('_'))); return k; };
 const mid = (s: Step): number => (s.a === 'stove' || s.a === 'oven' ? (s.mins[0] + s.mins[1]) / 2 : s.a === 'rest' ? s.mins : s.a === 'griddle' ? s.sides[0] + (s.single ? 0 : s.sides[1]) : 0);

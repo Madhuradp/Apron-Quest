@@ -1,9 +1,10 @@
-/** Reads the pets' notes. They are written as plain text in one.ts to four.ts, and know.ts describes single ingredients. */
+/** Reads the pets' notes. They are written as plain text in one.ts to five.ts, and know.ts describes single ingredients. */
 import type { Recipe, Step } from '../../core/types';
 import { amtKey, foodId, uses } from '../../core/units';
 import { food } from '../../art/foods';
 import { PLAIN, Sense } from '../pets';
 import know from './know';
+import five from './five';
 import four from './four';
 import one from './one';
 import three from './three';
@@ -13,7 +14,7 @@ export interface Note { s: Sense; t: string }
 export interface DishNotes { /** where the dish comes from */ story: string; /** the finished dish at its best */ end: Note[]; steps: Record<string, Note[]> }
 const book: Record<string, DishNotes> = {};
 let now: DishNotes, at: Note[];
-for (const line of [one, two, three, four].join('\n').split('\n')) {
+for (const line of [one, two, three, four, five].join('\n').split('\n')) {
   const l = line.trim(); if (!l) continue; const rest = l.slice(2).trim();
   if (l[0] === '#') now = book[rest] ??= { story: '', end: [], steps: {} }; else if (l[0] === '~') now!.story = rest; else if (l[0] === '>') now!.end.push({ s: rest[0] as Sense, t: rest.slice(2) }); else if (l[0] === '-') at = now!.steps[rest] ??= []; else at!.push({ s: l[0] as Sense, t: rest });
 }

@@ -155,6 +155,12 @@ cod | Cold sea and not much else. | Sweet and clean. | It falls into big flakes.
 tuna | The sea, from a tin. | - | Flaky.
 anchovies | Very strong. They vanish and leave only flavour behind. | Salt and nuts. | Soft little fillets.
 tofu | Raw beans, very faint. | Toast. | Cool and wobbly.
+kidneybeans | Dusty when dry, earthy when cooked. | Warm and nutty, like roast chestnuts. | Skin like polished wood.
+blackbeans | Earthy. | Deep and a little like cocoa. | Small, shiny and slippery.
+cauliflower | Mild and milky. | Nutty at the edges, once it browns. | It breaks with a dry squeak.
+penne | Hardly anything. | Warm wheat. | Little ridges, like a comb.
+baguette | A bakery at seven in the morning. | Toast. | The crust crackles when you squeeze it.
+blueberries | Faint and sweet. | Jam. | Little cold marbles.
 chickpeas | Earthy and nutty. | Warm and nutty. | Hard as stones when dry. They double overnight.
 tinnedtomatoes | Sweet, with a hint of tin that cooks away. | Round and rich. | -
 passata | Sweet and fresh. | Rich and round. | -

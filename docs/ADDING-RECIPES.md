@@ -59,7 +59,7 @@ The list lives in `things()` in `src/three/rest3.ts`.
 
 A new recipe needs two things with the same name as its `id`:
 
-1. **A 3D dish** in `src/three/dish3c.ts`. Copy a dish that looks similar. Each one is a few lines that put food on a plate: `K.bowl(...)`, `K.pool(...)` for a sauce, `K.sc('basil', 6, 1.8, 1.0)` to scatter pieces. Missing ingredients, burnt spots and spills are added for you.
+1. **A 3D dish** in `src/three/dish3d.ts`. Copy a dish that looks similar. Each one is a few lines that put food on a plate: `K.bowl(...)`, `K.pool(...)` for a sauce, `K.sc('basil', 6, 1.8, 1.0)` to scatter pieces. Missing ingredients, burnt spots and spills are added for you.
 2. **Two pictures for the card.** Run `npm run dev`, open `/tools/photo.html?id=your-recipe`, press **Save the picture**, and put the file in `src/assets/dish`. That is the painted one. Do the same with `&paint=0` at the end of the address for the realistic one, and put it in `src/assets/photo`.
 
 ## What the pets say
