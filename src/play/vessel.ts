@@ -13,9 +13,6 @@ export function newBatch(id: string, R: number, n?: number, seed = 1): Batch {
   for (let i = 0; i < k; i++) { let x = 0, y = 0; for (let tr = 0; tr < (big ? 24 : 3); tr++) { const a = r() * TAU, d = Math.sqrt(r()) * (R - F.s * 0.5); x = Math.cos(a) * d; y = Math.sin(a) * d; if (!pts.some((p) => Math.hypot(p.x - x, p.y - y) < F.s * 0.82)) break; } pts.push({ x, y, r: r() * TAU, v: i % 4, o: (r() - 0.5) * 0.5 }); }
   return { id, t: 0, pts };
 }
-export function stirAt(V: Vessel, x: number, y: number, dx: number, dy: number, R: number) {
-  const reach = 150; for (const b of V.batches) for (const p of b.pts) { const d = Math.hypot(p.x - x, p.y - y); if (d > reach) continue; const k = (1 - d / reach) * 0.85; p.x += dx * k + (Math.random() - 0.5) * 10 * k; p.y += dy * k + (Math.random() - 0.5) * 10 * k; p.r += (dx + dy) * 0.006 * k; p.o = p.o * (1 - 0.1 * k) + (Math.random() - 0.5) * 0.09 * k; const m = Math.hypot(p.x, p.y), M = R - food(b.id).s * 0.42; if (m > M) { p.x *= M / m; p.y *= M / m; } }
-}
 export function flames(c: Ctx, R: number, lv: number, t: number) {
   if (lv <= 0) return; const n = 34; c.save(); c.globalCompositeOperation = 'source-over';
   for (let i = 0; i < n; i++) { const a = (i / n) * TAU, h = (14 + lv * 8.4) * (0.82 + 0.18 * Math.sin(t * 13 + i * 1.9)), w = 13 + lv * 0.9; c.save(); c.rotate(a); c.translate(R - 8, 0); const g = c.createLinearGradient(0, 0, h, 0); g.addColorStop(0, 'rgba(60,120,240,.95)'); g.addColorStop(0.55, 'rgba(110,180,255,.85)'); g.addColorStop(1, lv > 7 ? 'rgba(255,170,70,.75)' : 'rgba(200,230,255,.15)'); c.fillStyle = g; c.beginPath(); c.moveTo(0, -w); c.quadraticCurveTo(h * 0.5, -w * 0.7, h, 0); c.quadraticCurveTo(h * 0.5, w * 0.7, 0, w); c.closePath(); c.fill(); c.restore(); } c.restore();

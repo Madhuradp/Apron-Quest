@@ -1,5 +1,5 @@
 /** Everything that happens on a burner: frying, boiling, simmering, reducing, deep-frying, tempering spices. */
-import { useMemo, useRef } from 'preact/hooks';
+import { useMemo, useRef, useState } from 'preact/hooks';
 import { food } from '../../art/foods';
 import { Ctx, fade, mix, paint, ramp, rr, smoke, steam } from '../../art/paint';
 import { badText, band, flaw } from '../../core/score';
@@ -13,9 +13,11 @@ import { CLEARof, Pan3 } from '../../three/vessel3';
 import { Tool } from '../../three/tools';
 import { Pt, Scene, View, spoon } from '../Scene';
 import { Scene3, Stage3, can3D } from '../Scene3';
-import { Act, Dial, GOAL, Gauge, HEAT, Note, goalText, useAuto, useOnce, useTick } from '../kit';
+import { Act, Batch, Dial, GOAL, Gauge, HEAT, Note, goalText, useAuto, useOnce, useTick } from '../kit';
 import { FoodPic } from '../FoodPic';
-import { RAD, drawVessel, inner, newBatch, newVessel, stirAt } from '../vessel';
+import { Flow } from '../flow';
+import { Drain } from './sink';
+import { RAD, drawVessel, inner, newBatch, newVessel } from '../vessel';
 
 const TO: Partial<Record<Goal, number>> = { soft: 1, golden: 2, brown: 2.7, crisp: 2.3, simmer: 1, thick: 1, boil: 1, aldente: 1, melt: 1.6, amber: 1, float: 1, set: 1, pop: 1.2, fragrant: 1, wilt: 1, warm: 0.6, dry: 1.6, glossy: 1.2, curdle: 1, tender: 1 };
 const UNDER: Record<Goal, string> = { soft: 'It is still sharp and squeaky to bite, and that raw edge carries into the finished dish.', golden: 'It stays pale, so it misses the nutty, toasted flavour that browning brings.', brown: 'There is not enough browning, so the dish tastes boiled rather than roasted and savoury.', crisp: 'It is chewy and a bit greasy where it should shatter.', simmer: 'The flavours have not come together yet. It still tastes raw and thin.', thick: 'The sauce runs off the food and pools on the plate.', boil: 'The water never got properly going, so everything in it cooks slowly and turns gummy.', aldente: 'The centre is still chalky and hard.', melt: 'There are still solid lumps in it.', amber: 'It is only sweet, without the deep caramel flavour.', float: 'The middle is still raw dough.', set: 'It is still runny and slides around the plate.', pop: 'The spices never crackled, so they taste raw and dusty.', fragrant: 'It still smells raw and harsh.', wilt: 'It is still stiff and squeaks between your teeth.', warm: 'It is only lukewarm.', dry: 'Too much water is left, so it is soggy.', glossy: 'The sauce sits next to the food and does not cling to it.', curdle: 'The milk never fully split, so you lose half the curds.', tender: 'It is still tough to chew.' };
@@ -23,9 +25,9 @@ const OVER: Record<Goal, string> = { soft: 'It browned and turned bitter where i
 export function Stove({ s, cx, done }: Act<StoveStep>) {
   const fin = useOnce(done), add = (s.add ?? []).filter((a) => cx.has(amtKey(a))), fat = s.oil && cx.has(s.oil) ? s.oil : null, mid = (s.mins[0] + s.mins[1]) / 2, secs = s.secs ?? clamp(10 + mid * 0.55, 11, 22), hm = (s.heat[0] + s.heat[1]) / 2;
   const V = useMemo(() => { let v = cx.ves[s.in]; if (!v || s.clear) { v = newVessel(s.kind ?? v?.kind ?? 'pan'); cx.ves[s.in] = v; } return v; }, []);
-  const st = useRef({ i: 0, fat: !fat, go: add.length === 0 && !s.boilFirst && !fat, d: 0, el: 0, stick: 0, burn: 0, fuss: 0, since: 0, inZone: 0, tot: 0, startT: -1, foam: 0, spill: 0, wh: 0, whT: 0, lad: 0, dryT: 0, flood: 0, tz: 0, mx: 999, my: 999, stirring: 0, maxStick: 0, smoke: 0, init: false, l0: null as null | { c: string; lvl: number; thick: number }, hint: '', sdx: 0, sdy: 0 }).current;
+  const st = useRef({ i: 0, fat: !fat, go: add.length === 0 && !s.boilFirst && !fat, d: 0, el: 0, stick: 0, burn: 0, fuss: 0, since: 0, inZone: 0, tot: 0, startT: -1, foam: 0, spill: 0, wh: 0, whT: 0, lad: 0, dryT: 0, flood: 0, tz: 0, mx: 999, my: 999, stirring: 0, maxStick: 0, smoke: 0, init: false, l0: null as null | { c: string; lvl: number; thick: number }, hint: '', held: false }).current;
   if (!st.init) { st.init = true; if (s.liq === null) V.liq = null; else if (s.liq && !V.liq) V.liq = { c: s.liq.c, lvl: s.boilFirst || !add.length ? (s.liq.lvl ?? 0.6) : 0.001, thick: s.liq.thick ?? 0.1 }; if (s.deep) { V.oil = 1; V.liq = { c: '#e8bc4c', lvl: 0.55, thick: 0.05 }; } st.l0 = V.liq ? { ...V.liq } : null; }
-  useTick(90); const wet = !!(V.liq && V.liq.lvl > 0.2) && !s.deep, watery = wet && ['aldente', 'boil', 'float', 'tender', 'set', 'wilt'].includes(s.goal) && (s.liq?.endThick ?? s.liq?.thick ?? V.liq!.thick) < 0.2, R = inner(V.kind), needBoil = !!s.boilFirst, tq = s.stir ?? 1, allow = [999, 8, 4.6, 2.3][tq], avgM = mid;
+  const [sink, setSink] = useState<{ batches: Batch[]; c: string; res: Res } | null>(null); useTick(90); const wet = !!(V.liq && V.liq.lvl > 0.2) && !s.deep, watery = wet && ['aldente', 'boil', 'float', 'tender', 'set', 'wilt'].includes(s.goal) && (s.liq?.endThick ?? s.liq?.thick ?? V.liq!.thick) < 0.2, R = inner(V.kind), needBoil = !!s.boilFirst, tq = s.stir ?? 1, allow = [999, 8, 4.6, 2.3][tq], avgM = mid;
   const lo = s.mins[0] / avgM, hi = s.mins[1] / avgM, goalT = s.temp ? (s.temp[0] + s.temp[1]) / 2 : wet ? 98 : 22 + hm * 26;
   /** where the oil ends up on this flame: inside the green part of the dial it is as hot as the recipe wants */
   const oilAt = (l: number) => { if (l <= 0) return 22; const [a, b] = s.temp!, w = Math.max(0.5, (s.heat[1] - s.heat[0]) / 2), d = l - hm, half = (b - a) / 2; return Math.max(22 + l * 14, goalT + (Math.abs(d) <= w ? (d / w) * half : Math.sign(d) * (half + (Math.abs(d) - w) * 27))); };
@@ -57,8 +59,9 @@ export function Stove({ s, cx, done }: Act<StoveStep>) {
     if (s.ladle && st.dryT > 3) fl.push(flaw('The pan ran dry', 'The rice stuck and cooked unevenly, with hard grains here and there.', 'Add the next ladle as soon as the spoon leaves a clear trail.', 2)); if (s.ladle && st.flood > 5) fl.push(flaw('Too much stock at once', 'The rice boiled instead of slowly giving up its starch, so it is less creamy.', 'Add one ladle, stir, and wait until it is nearly absorbed.', 1));
     if (s.whistles && Math.abs(st.wh - s.whistles) >= 1) { const m = st.wh > s.whistles; fl.push(flaw(m ? 'Too many whistles' : 'Too few whistles', m ? 'It cooked down to a mush.' : 'The dal is still hard in the middle.', `Count ${s.whistles} whistles, then turn off the heat.`, m ? 1 : 2)); }
     const stirS = tq === 0 ? clamp(1 - Math.max(0, st.fuss - 700) / 2600) * 100 : clamp(1.12 - st.maxStick * 0.75 - st.burn) * 100, t = s.temp ? tScore * 0.5 + clamp(st.tz / 0.8) * 50 : tScore * 0.62 + heat * 0.38;
+    const tip = s.drain && cx.auto == null && V.batches.length ? { batches: V.batches.filter((b: any) => !b.melt).map((b) => ({ ...b, pts: b.pts.map((p) => ({ ...p, x: p.x * 0.62, y: p.y * 0.62 })) })), c: V.liq?.c ?? '#dfe6da' } : null;
     for (const b of V.batches as any[]) { b.t0 = b.t1 = b.t; b.isNew = false; } V.batches = V.batches.filter((b: any) => !(b.melt && b.t > 0.9)); if (V.liq) V.liq.lvl = clamp(V.liq.lvl, 0.03, 1); if (s.out) V.batches = []; if (s.drain) V.liq = null;
-    fin({ pts: { t: st.burn > 0.5 ? Math.min(t, 30) : t, ...(s.stir != null || st.maxStick > 0.3 ? { k: stirS } : {}) }, flaws: fl, look, good: !fl.length && t > 88 ? `${GOAL[s.goal][1][0].toUpperCase()}${GOAL[s.goal][1].slice(1)}, right on time` : undefined });
+    const res: Res = { pts: { t: st.burn > 0.5 ? Math.min(t, 30) : t, ...(s.stir != null || st.maxStick > 0.3 ? { k: stirS } : {}) }, flaws: fl, look, good: !fl.length && t > 88 ? `${GOAL[s.goal][1][0].toUpperCase()}${GOAL[s.goal][1].slice(1)}, right on time` : undefined }; if (tip) setSink({ ...tip, res }); else fin(res);
   };
   useAuto(cx, (q) => { while (!st.go) tapAdd(); V.lv = hm; V.T = goalT; st.startT = s.cool ? s.cool - 5 : 170; st.inZone = st.tot = 1; st.tz = q > 0.5 ? 1 : 0.2; st.wh = s.whistles ?? 0; if (needBoil) st.startT = 100; st.d = q > 0.5 ? 1 : 1.9; st.burn = q > 0.5 || watery ? 0 : 0.6; for (const b of V.batches as any[]) b.t = (b.t0 ?? 0) + ((b.t1 ?? 1) - (b.t0 ?? 0)) * st.d; if (V.liq && s.liq) { V.liq.c = s.liq.end ?? s.liq.c; V.liq.lvl = s.liq.endLvl ?? s.liq.lvl ?? 0.6; V.liq.thick = s.liq.endThick ?? s.liq.thick ?? 0.1; } finish(); });
 
@@ -66,7 +69,7 @@ export function Stove({ s, cx, done }: Act<StoveStep>) {
   const card = (): [string, string, string, string] | undefined => { const b = (V.batches as any[]).filter((x) => !x.melt && (x.t1 ?? 0) > (x.t0 ?? 0) + 0.5).sort((x, y) => y.t1 - x.t1)[0]; if (b) { const c = food(b.id).c; return [ramp(c, b.t0), ramp(c, b.t), ramp(c, b.t1), mix(ramp(c, Math.min(3, b.t1 + 1)), '#1d1210', 0.35)]; } const L = s.liq; return L?.end && V.liq ? [L.c, V.liq.c, L.end, mix(L.end, '#1d1210', 0.55)] : undefined; };
   const tell = () => { const L = cx.live; L.go = st.go; L.d = st.d; L.lo = lo; L.hi = hi; L.T = V.T; L.dry = !wet && !s.deep; L.fierce = s.heat[1] >= 8; L.boil = boilNowF(); L.stick = st.stick; L.burn = st.burn; L.foam = st.foam; L.goal = s.goal; L.mins = mid; L.cold = st.go && st.startT >= 0 && st.startT < 105 && !!fat && !wet && !s.deep; L.card = card(); };
   const step = (dt: number) => {
-    tell(); /* a covered pot stays hot on the lowest flame */ const eq = Math.max(s.deep && s.temp ? oilAt(V.lv) : 22 + V.lv * (s.deep ? 27 : 26), s.lid && st.go && V.lv > 0.4 ? 82 : 0), k = s.deep ? 0.22 : wet ? (needBoil ? 0.075 : 0.16) : 0.42; V.T += (eq - V.T) * k * dt; if (wet) V.T = Math.min(V.T, 100); st.stirring = Math.max(0, st.stirring - dt * 3); st.since += dt; const L = s.liq;
+    tell(); /* a covered pot stays hot on the lowest flame */ const eq = Math.max(s.deep && s.temp ? oilAt(V.lv) : 22 + V.lv * (s.deep ? 27 : 26), s.lid && st.go && V.lv > 0.4 ? 82 : 0), k = s.deep ? 0.22 : wet ? (needBoil ? 0.075 : 0.16) : 0.42; V.T += (eq - V.T) * k * dt; if (wet) V.T = Math.min(V.T, 100); st.stirring = st.held ? 1 : Math.max(0, st.stirring - dt * 3); st.since += dt; const L = s.liq;
     if (s.rise && V.T > 95) { st.foam += dt * (V.lv > 3.2 ? (V.lv - 2.6) * 0.085 : -0.34); if (st.foam > 1) { st.spill++; st.foam = 0.35; if (V.liq) V.liq.lvl *= 0.86; sfx('burn'); cx.mood('shock', 'It is boiling over!'); } st.foam = clamp(st.foam, 0, 1.1); }
     if (!st.go) { if (!wet && V.T > 228) st.smoke = Math.min(3, st.smoke + dt); return; }
     const m = avgM * (dt / secs); st.el += m; st.tot += dt; if (V.lv >= s.heat[0] - 0.6 && V.lv <= s.heat[1] + 0.6) st.inZone += dt;
@@ -93,31 +96,37 @@ export function Stove({ s, cx, done }: Act<StoveStep>) {
   };
   /** the spoon in the pan */
   const spoonSound = (q: number) => { if (q < 2) return; const k = q / 45, th = V.liq?.thick ?? 0; if (s.deep) rub('panscrape', k, 0.3, 0.85, 3000); else if (wet && !(!s.liq && V.liq!.lvl < 0.45)) { if (th > 0.32) rub('mush', k, 0.65, 0.9); else rub('stir', k, 0.8, 0.95); } else if (V.batches.length) rub('panscrape', k, 0.5); };
+  /** which tool goes in: a skimmer for hot fat, a ladle for soup, a fork for pasta, a turner for the wok */
+  const TOOL = s.deep ? 'skimmer' as const : V.kind === 'wok' ? 'spatula' as const : s.goal === 'aldente' && add.some((a) => ['long', 'ribbon', 'noodle'].includes(food(foodId(cx.ing(amtKey(a)))).p)) ? 'fork' as const : (V.kind === 'pot' || V.kind === 'cooker') && (s.liq?.endThick ?? s.liq?.thick ?? V.liq?.thick ?? 1) < 0.3 && s.liq !== null && (s.liq || V.liq) && !['aldente', 'float'].includes(s.goal) ? 'ladle' as const : 'wood' as const;
+  const flow = useMemo(() => new Flow(), []), fryBoil = () => (st.go ? clamp((V.T - 110) / 90, 0, 0.8) : 0), inPan = () => st.stirring > 0 && Math.hypot(st.mx, st.my) < R + 60 && !(s.lid && st.go);
+  /** what the spoon does to the food, a little every frame */
+  const push = (dt: number, bl: number) => flow.step(dt, V.batches, { x: st.mx, y: st.my, on: inPan() }, { R, wet: V.liq ? V.liq.lvl : 0, thick: V.liq?.thick ?? 0, boil: s.deep ? fryBoil() * 0.4 : bl, oil: V.oil, round: V.kind === 'wok' ? 1 : 0, wide: TOOL === 'skimmer' ? 95 : TOOL === 'ladle' ? 90 : TOOL === 'spatula' ? 84 : 62 });
   const draw = (c: Ctx, v: View) => {
-    if (cx.auto == null) step(v.dt); const hot = V.T > 105 && !wet; noise();
+    if (cx.auto == null) step(v.dt); const hot = V.T > 105 && !wet; noise(); push(v.dt, boilNow);
     const small = Math.min(1, (v.hw - 10) / (RAD[V.kind] + 60), (v.hh - 10) / (RAD[V.kind] + 52)); c.save(); c.scale(small, small);
     drawVessel(c, V, v.t, { boil: s.deep ? (st.go ? clamp((V.T - 110) / 90, 0, 0.8) : 0) : boilNow, sizzle: hot ? 1 : 0, foam: st.foam, cover: s.lid && st.go ? (V.kind === 'cooker' ? 'steel' : 'glass') : null, shake: s.whistles && st.whT < 0.8 && st.wh > 0 ? 1 : 0 });
     if (V.T > 78) steam(c, v.t, 0, 40, R * 1.3, 7, wet ? 0.34 + boilNow * 0.24 : 0.16, 420); smoke(c, v.t, 0, 20, R, Math.max(clamp((V.T - 236) / 40) * (wet ? 0 : 1), st.burn > 0.1 ? 0.35 + st.burn * 0.6 : 0));
-    if (st.stirring > 0 && Math.hypot(st.mx, st.my) < R + 60) spoon(c, st.mx, st.my, -0.72, V.kind === 'wok' ? 'spatula' : s.goal === 'aldente' ? 'fork' : 'wood', 430); c.restore();
+    if (st.stirring > 0 && Math.hypot(st.mx, st.my) < R + 60) spoon(c, st.mx, st.my, -0.72, TOOL === 'skimmer' || TOOL === 'ladle' ? 'wood' : TOOL, 430); c.restore();
     if (s.temp || s.deep || s.cool) gauge(c, v);
   };
   /** the 3D view is built once, so it always asks for the newest rules */
-  const now = useRef({ step, wet, boilNowF, noise }); now.current = { step, wet, boilNowF, noise };
+  const now = useRef({ step, wet, boilNowF, noise, push }); now.current = { step, wet, boilNowF, noise, push };
   /** the same step in 3D: the rules above stay in charge, this only shows them */
   const make = (S: Stage3) => {
-    const pan = new Pan3(V), kn = S.root.getObjectByName('knob'), tool = new Tool(V.kind === 'wok' ? 'spatula' : s.goal === 'aldente' ? 'fork' : 'wood'); S.root.add(pan.g, tool.g); S.plane = V.kind === 'pan' ? 0.15 : 0.6;
-    return (v: View) => { const { step, wet, boilNowF, noise } = now.current;
+    const pan = new Pan3(V), kn = S.root.getObjectByName('knob'), tool = new Tool(TOOL, TOOL === 'ladle' || TOOL === 'skimmer' ? 0.62 : 0.95); S.root.add(pan.g, tool.g); S.plane = V.kind === 'pan' ? 0.15 : 0.6;
+    return (v: View) => { const { step, wet, boilNowF, noise, push } = now.current;
       if (cx.auto == null) step(v.dt); const hot = V.T > 105 && !wet; noise();
-      if (V.liq && s.liq) (V.liq as any).clear = CLEARof(s.liq.c) * (1 - 0.3 * Math.min(1, st.d)); const bl = boilNowF(), sx = st.mx / 100, sz = st.my / 100, on = st.stirring > 0 && Math.hypot(st.mx, st.my) < R + 60 && !(s.lid && st.go);
-      pan.update(v.t, v.dt, { boil: s.deep ? (st.go ? clamp((V.T - 110) / 90, 0, 0.8) : 0) : bl, sizzle: s.deep ? 0 : hot ? clamp((V.T - 100) / 110) : 0, foam: st.foam, cover: s.lid && st.go ? (V.kind === 'cooker' ? 'steel' : 'glass') : null, shake: s.whistles && st.whT < 0.8 && st.wh > 0 ? 1 : 0, steam: V.T > 70 ? (wet ? 0.3 + bl * 0.6 : 0.16) : 0, smoke: Math.max(clamp((V.T - 236) / 40) * (wet ? 0 : 1), st.burn > 0.1 ? 0.35 + st.burn * 0.6 : 0), stir: { x: sx, y: sz, dx: st.sdx, dy: st.sdy, on: st.stirring } });
-      st.sdx *= 0.8; st.sdy *= 0.8; const lv = pan.level(); tool.to(sx, Math.max(0.1, lv > 0.4 ? lv * 0.45 : 0.1) + (V.kind === 'wok' ? Math.hypot(sx, sz) ** 2 * 0.1 : 0), sz, on ? 1 : 0, v.dt); if (kn) kn.rotation.y = -(V.lv / 10) * 4.4;
+      if (V.liq && s.liq) (V.liq as any).clear = CLEARof(s.liq.c) * (1 - 0.3 * Math.min(1, st.d)); const bl = boilNowF(), sx = st.mx / 100, sz = st.my / 100, on = inPan(); push(v.dt, bl);
+      pan.update(v.t, v.dt, { boil: s.deep ? fryBoil() : bl, deep: !!s.deep, turn: flow.turn, w: flow.w, sizzle: s.deep ? 0 : hot ? clamp((V.T - 100) / 110) : 0, foam: st.foam, cover: s.lid && st.go ? (V.kind === 'cooker' ? 'steel' : 'glass') : null, shake: s.whistles && st.whT < 0.8 && st.wh > 0 ? 1 : 0, steam: V.T > 70 ? (wet ? 0.3 + bl * 0.6 : 0.16) : 0, smoke: Math.max(clamp((V.T - 236) / 40) * (wet ? 0 : 1), st.burn > 0.1 ? 0.35 + st.burn * 0.6 : 0), stir: { x: sx, y: sz, dx: flow.vx, dy: flow.vy, on: on ? 1 : 0 } });
+      const lv = pan.level(); tool.to(sx, Math.max(0.1, lv > 0.4 ? lv * 0.45 : 0.1) + (V.kind === 'wok' ? Math.hypot(sx, sz) ** 2 * 0.1 : 0), sz, on ? 1 : 0, v.dt); if (kn) kn.rotation.y = -(V.lv / 10) * 4.4;
     };
   };
   const hud = (c: Ctx, v: View) => { if (s.temp || s.deep || s.cool) gauge(c, v); };
   const nextK = !st.fat && fat ? fat : add[st.i] ? amtKey(add[st.i]) : null, g = GOAL[s.goal], shim = V.T >= 140, boilOK = V.T >= 98;
   const hint = !st.go && s.cool ? (V.lv > 0 ? 'Turn the heat right off.' : V.T > s.cool + 4 ? `Still ${degC(V.T, cx.set.units)}. Let it cool to ${degC(s.cool, cx.set.units)}.` : 'Cool enough. In it goes, and keep it moving.') : !st.go ? (V.lv === 0 && hm > 0.4 && V.T < 60 ? 'Turn on the heat first.' : needBoil ? (V.T < 60 ? 'The water is cold. Turn it up high.' : V.T < 94 ? 'Small bubbles at the edge. Not yet.' : boilOK ? 'A rolling boil. Now it can go in.' : 'Nearly there.') : !st.fat ? 'Add the fat and let it heat up.' : fat && !wet && !s.deep ? (V.T < 90 ? 'The fat is still cold. Give it a moment.' : V.T < 135 ? 'Getting warm.' : V.T > 228 ? 'It is smoking. Turn it down!' : 'It shimmers. Ready.') : s.deep ? (V.T < (s.temp?.[0] ?? 160) - 4 ? 'The oil is not hot enough yet.' : V.T > (s.temp?.[1] ?? 185) + 6 ? 'Too hot. Turn it down and wait.' : 'The oil is ready.') : 'Add everything to the pan.')
     : s.rise && st.foam > 0.55 ? 'It is climbing! Turn the heat down.' : st.stick > 0.45 ? 'It is catching on the bottom. Stir!' : s.ladle && V.liq && V.liq.lvl < 0.1 ? 'The pan is dry. Add a ladle of stock.' : V.lv > s.heat[1] + 1 ? 'That heat is fierce. Turn it down a little.' : V.lv < s.heat[0] - 1 && hm > 1 ? 'It has gone quiet. Turn the heat up.' : st.d < lo * 0.92 ? (tq >= 2 && st.since > allow * 0.7 ? 'Keep stirring.' : tq === 0 && st.fuss > 900 ? 'Leave it alone, it needs contact with the pan.' : `Not yet: ${g[0]}.`) : st.d <= hi * 1.08 ? `Just right: ${g[1]}.` : `Too far: ${g[2]}.`;
-  const touch = { label: `${s.t}. ${hint}`, down: (p: Pt) => { st.mx = p.x; st.my = p.y; st.stirring = 1; }, move: (p: Pt) => { st.mx = p.x; st.my = p.y; st.stirring = 1; st.sdx = p.dx; st.sdy = p.dy; if (s.lid && st.go) return; stirAt(V, p.x, p.y, p.dx, p.dy, R); for (const b of V.batches) if (['long', 'ribbon', 'noodle'].includes(food(b.id).p) && b.pts[0]) b.pts[0].r += (p.x * p.dy - p.y * p.dx) / 160000; const q = Math.min(60, Math.hypot(p.dx, p.dy)); spoonSound(q); st.fuss += st.go && tq === 0 ? q : 0; if (q > 3) { st.since = Math.max(0, st.since - q * 0.05); st.stick = Math.max(0, st.stick - q * 0.0035); } } };
+  const touch = { label: `${s.t}. ${hint}`, up: () => { st.held = false; }, down: (p: Pt) => { st.held = true; st.mx = p.x; st.my = p.y; st.stirring = 1; }, move: (p: Pt) => { st.mx = p.x; st.my = p.y; st.stirring = 1; if (s.lid && st.go) return; const q = Math.min(60, Math.hypot(p.dx, p.dy)); spoonSound(q); st.fuss += st.go && tq === 0 ? q : 0; if (q > 3) { st.since = Math.max(0, st.since - q * 0.05); st.stick = Math.max(0, st.stick - q * 0.0035); } } };
+  if (sink) return <Drain kind={V.kind} batches={sink.batches} c={sink.c} done={() => fin(sink.res)} />;
   return <div class="act">{can3D() ? <Scene3 place="stove" make={make} over={hud} box={[10.4, V.kind === 'pan' ? 0.8 : 1.8, 9.2]} pitch={54} centre={[0, V.kind === 'pan' ? 0.2 : 0.6, 0.1]} {...touch} /> : <Scene bg="stove" draw={draw} {...touch} />}
     <div class="ctl">
       {(cx.learn || !st.go) && <Note tone={st.go && st.d >= lo * 0.92 && st.d <= hi * 1.08 ? 'good' : st.stick > 0.45 || st.foam > 0.55 || st.d > hi * 1.08 ? 'bad' : ''}>{cx.mode === 'memory' && !st.go ? 'Set the heat, then add the food.' : hint}</Note>}

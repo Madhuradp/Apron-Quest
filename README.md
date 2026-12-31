@@ -40,6 +40,16 @@ Grandma Asha is already here, and the kettle is on. Tell her how much time you h
 </tr>
 </table>
 
+### A kitchen you walk around in 🚰
+
+<table>
+<tr>
+<td align="center" width="33%"><img src="docs/screenshots/cooking-walk.webp" width="250" alt="Miso the cat walks to the sink before washing the rice"></td>
+<td width="34%">Your cook walks to wherever the next step happens: the sink, the board, the counter, the stove, the oven, the fridge or the table. The things this recipe needs stand ready, from the blender to the wok.<br><br>At the sink you turn on the tap, swirl the grains, tip the cloudy water away, and do it again until it stays clear. Pasta is tipped into the colander. On the stove, food rolls, floats and tumbles where your spoon pushes it.</td>
+<td align="center" width="33%"><img src="docs/screenshots/cooking-sink.webp" width="250" alt="Washing sushi rice in a glass bowl under the tap"></td>
+</tr>
+</table>
+
 When you know a dish, **Cook it for real** takes it to your own stove, with a shopping list, real timers, and gentle reminders of what went wrong in practice.
 
 ## 102 dishes to fall in love with 🍜

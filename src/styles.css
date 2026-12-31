@@ -326,3 +326,10 @@ input::placeholder, textarea::placeholder { color: #6a6f90; opacity: 1; }
 @media (max-height: 520px) and (min-width: 640px) { .palgrid { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
 .palmenu .tal { grid-column: 1 / -1; }
 @media (min-width: 900px) and (min-height: 521px) { .palgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* the little kitchen on a step card */
+.kitch { position: relative; height: clamp(104px, 15.5dvh, 190px); margin: -10px -8px 0; border-radius: 6px 6px 22px 22px; overflow: hidden; background: #f0d9a6; }
+.kitch canvas { width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .3s; } .kitch.on canvas { opacity: 1; }
+.kitch.flat svg { width: 100%; height: 100%; display: block; } .kitch .walker { position: absolute; bottom: 2px; translate: -50% 0; transition: left 1.1s ease-in-out; animation: walkin .9s ease-out; } .kitch .k.now { animation: hopnow .5s .9s 2; transform-box: fill-box; }
+@keyframes walkin { from { margin-left: -60px; } } @keyframes hopnow { 50% { transform: translateY(-5px); } }
+@media (min-width: 900px) { .kitch { height: clamp(150px, 26dvh, 250px); margin: -18px -22px 0; } }
+@media (prefers-reduced-motion: reduce) { .kitch .walker, .kitch .k.now { animation: none; transition: none; } }

@@ -50,7 +50,7 @@ export type OvenItem = 'cake' | 'cookies' | 'pizza' | 'dish' | 'loaf' | 'rolls' 
 export interface OvenStep extends Base { a: 'oven'; item: OvenItem; c: number; mins: [number, number]; secs?: number; test?: 'skewer' | 'look' | 'jiggle' | 'thermo' | 'tap'; hue?: [string, string, string]; rise?: number; safe?: number; ings?: string[] }
 export type MixHow = 'whisk' | 'stir' | 'fold' | 'cream' | 'whip' | 'knead' | 'mash' | 'rub' | 'blend' | 'pound' | 'toss' | 'rinse' | 'beat' | 'bring' | 'shake';
 export interface MixStep extends Base {
-  a: 'mix'; how: MixHow; add?: Amt[]; looks: string[]; stop?: [number, number]; secs?: number; hue?: [string, string]; tex?: 'dough' | 'batter' | 'cream' | 'crumbs' | 'paste' | 'salad' | 'pieces' | 'water' | 'pasta'; vessel?: 'bowl' | 'board' | 'blender' | 'mortar' | 'pan' | 'jar'; offHeat?: boolean; bits?: string[];
+  a: 'mix'; how: MixHow; add?: Amt[]; looks: string[]; stop?: [number, number]; secs?: number; hue?: [string, string]; tex?: 'dough' | 'batter' | 'cream' | 'crumbs' | 'paste' | 'salad' | 'pieces' | 'water' | 'pasta'; vessel?: 'bowl' | 'board' | 'blender' | 'mortar' | 'pan' | 'jar'; offHeat?: boolean; bits?: string[]; /** whole eggs lying in the bowl at the start */ yolks?: number; /** how many times the water is changed when rinsing */ rounds?: number;
 }
 export interface StreamStep extends Base { a: 'stream'; k: string; into: string; hue: [string, string]; of: string; secs?: number; hot?: boolean; add?: Amt[] }
 export interface RollStep extends Base { a: 'roll'; k?: string; from?: number; to: number; shape?: 'round' | 'rect' | 'rope'; tool?: 'pin' | 'hands' | 'press'; hue?: string; wide?: string; delicate?: number; n?: number }
