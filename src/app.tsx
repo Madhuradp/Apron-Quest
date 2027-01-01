@@ -7,7 +7,7 @@ import { getSave, update, useSave } from './core/store';
 import { cx as cls } from './core/util';
 import type { Recipe, Version } from './core/types';
 import { recipe } from './data';
-import { ITEMS, owned } from './data/rewards';
+import { ITEMS, collect, newlyWon, owned } from './data/rewards';
 import type { Start } from './play/Cook';
 import { gl, warm } from './play/gl';
 import { Home } from './screens/Home';
@@ -46,6 +46,8 @@ export function App() {
       if (open.current) { open.current = null; setReal(null); }
       setAt((a) => { if (a !== r) { setEx({}); main.current?.scrollTo(0, 0); } return r; }); }; if (read() === 'real' || read() === 'cook') h(); addEventListener('hashchange', h); const w = () => wake(); addEventListener('pointerdown', w); addEventListener('keydown', w); return () => { removeEventListener('hashchange', h); removeEventListener('pointerdown', w); removeEventListener('keydown', w); }; }, []);
   useEffect(() => dress(s.outfit.apron), [s.outfit.apron]);
+  /* new clothes arrive with updates: whoever has already earned them gets them at the door */
+  useEffect(() => { if (!s.met || cook || real) return; const n = newlyWon(getSave()).length; if (!n) return; update((q) => { collect(q); }); say(`${n === 1 ? 'Something new is' : `${n} new things are`} waiting in your wardrobe.`, 4200); }, [s.met, s.name]);
   /* the cooking part is big, so it is fetched while you look around */
   gl.want = s.set.look; if (!gl.started) gl.painted = s.set.art !== 'photo'; useEffect(() => { const f = () => poke((x) => x + 1); addEventListener('aq:flat', f); return () => removeEventListener('aq:flat', f); }, []);
   useEffect(() => { const t = setTimeout(() => { warm(); void getCook().catch(() => {}); }, 1500); return () => clearTimeout(t); }, []);
@@ -60,6 +62,6 @@ export function App() {
   if (cook && !cooking) return <div class="app cooking"><p class="opening" role="status">Laying out the kitchen</p></div>;
   const Cook = cooking?.Cook; if (cook && Cook) return <div class="app cooking"><Cook key={n.current} start={cook} leave={leave} /><Timers go={back} /></div>;
   return <div class="app"><nav class="dock" aria-label="Main"><span class="logo" aria-hidden="true">Apron Quest</span>{NAV.map(([id, l, d]) => <a key={id} href={'#' + id} class={cls('dk', tab === id && 'on')} aria-current={tab === id ? 'page' : undefined} onClick={(e) => { e.preventDefault(); sfx('tap'); go(id); }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg><span>{l}</span>{id === 'wardrobe' && news > 0 && <i class="count" aria-label={`${news} new`}>{news}</i>}</a>)}</nav>
-    <main ref={main} key={r ? r.id : tab}>{r ? <Detail r={r} go={go} /> : at === 'recipes' ? <Recipes key={JSON.stringify(ex)} go={go} init={ex} /> : at === 'journal' ? <Journal go={go} init={ex} /> : at === 'wardrobe' ? <Wardrobe init={ex} /> : at === 'you' ? <You go={go} /> : <Home go={go} />}</main>
+    <main ref={main} key={r ? r.id : tab}>{r ? <Detail r={r} go={go} /> : at === 'recipes' ? <Recipes key={JSON.stringify(ex)} go={go} init={ex} /> : at === 'journal' ? <Journal go={go} init={ex} /> : at === 'wardrobe' ? <Wardrobe key={JSON.stringify(ex)} init={ex} go={go} /> : at === 'you' ? <You go={go} /> : <Home go={go} />}</main>
     <Timers go={back} />{!s.met && <Welcome />}{toast && <p class="toast" role="status">{toast}</p>}</div>;
 }

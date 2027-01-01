@@ -120,7 +120,9 @@ Every recipe page also has a small section called **What is good in it**: what t
 <td width="38%"><img src="docs/screenshots/wardrobe.webp" width="260" alt="The wardrobe, with Miso the cat in a blue gingham apron"></td>
 <td>
 
-The more you cook, the more your wardrobe fills up: aprons with lemons, strawberries and galaxies, a toast hat, a cooking pot to wear on your head.
+The more you cook, the more your wardrobe fills up: 68 aprons, with lemons, strawberries and galaxies, a toast hat, a cooking pot to wear on your head.
+
+Many aprons are drawn after **real cloth from around the world**. Cook 5 Japanese dishes and you earn a hemp leaf apron from sashiko stitching. Cook your way through Punjab for phulkari flowers, or bake a khachapuri for Georgia's blue tablecloth. Each one tells you where it comes from.
 
 Some things are only won by brave mistakes. There is an apron for people who burn things. 🖤
 
@@ -133,6 +135,10 @@ Some things are only won by brave mistakes. There is an apron for people who bur
 </td>
 </tr>
 </table>
+
+<img src="docs/screenshots/aprons.webp" width="100%" alt="Ten mascots in aprons after ajrakh, bandhani, Paithani silk, phulkari, an American star quilt, Taiwan flower cloth, Thai khit, Brazilian chita, Cairo tentmaker work and Florentine flame stitch">
+
+The stories behind the patterns, and where we read about them, are in [docs/TEXTILES.md](docs/TEXTILES.md).
 
 ---
 
@@ -188,7 +194,7 @@ Open the "Local" address it prints. To play on your phone, connect it to the sam
 | `src/core/sound.ts` | Plays the recordings. They are in `src/assets/sound`, with their positions and loudness in `map.json` |
 | `src/core/real.ts`, `src/screens/Real.tsx` | Cook it for real: shopping list, equipment, timers, notes from practice |
 | `src/core/week.ts` | Dish of the day, and three days a week |
-| `src/art` | The characters, aprons and ingredient list, plus simple flat drawings for devices that cannot show 3D |
+| `src/art` | The characters, aprons (`fabrics.ts`, `prints.ts`, and `looms.ts` for traditional cloth) and ingredient list, plus simple flat drawings for devices that cannot show 3D |
 | `src/screens` | Kitchen, Recipes, Journal, Wardrobe, You |
 | `src/styles.css` | Colours, layout and animation |
 | `public` | App icon, install file and the picture people see when you share the link |

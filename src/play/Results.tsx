@@ -12,8 +12,9 @@ import { WEEK } from '../core/week';
 import { Attempt, CRIT, Crit, Look, Recipe, Version } from '../core/types';
 import { cx as cls } from '../core/util';
 import { says } from '../data/dialogue';
-import { Item, newlyWon } from '../data/rewards';
+import { Item, collect } from '../data/rewards';
 import { ItemPic, Spoons } from '../screens/bits';
+import { ClothStory, Closer } from '../screens/Quests';
 import { FRIEND, dishesWith, pet } from '../data/pets';
 import { notesOf } from '../data/senses';
 import { Score } from './Cook';
@@ -25,7 +26,7 @@ import { can3D } from './Scene3';
 export function Results({ a, r, v, look, snap, pal = '', week, leave, again }: { a: Attempt; r: Recipe; v: Version; look: Look; snap?: string; /** the pet that came along */ pal?: string; week?: boolean; leave: (to?: string) => void; again: () => void }) {
   const save = useSave(), steps = v.stages.length, before = useMemo(() => attempts(getSave(), r.id).filter((x) => x.id !== a.id && x.v === a.v && x.part === a.part), []), prev = before[before.length - 1], best = Math.max(0, ...before.map((x) => x.s)), up = prev ? a.s - prev.s : 0, n = spoons(a.s), xp = a.x ?? xpFor(a.s, r.level, r.stages.flatMap((s) => (v.stages.includes(s.id) ? s.steps : [])).length, a.m), [won, setWon] = useState<Item[]>([]), lvl = levelAt(save.xp), was = levelAt(save.xp - xp - (week ? WEEK.bonus : 0)), line = useMemo(() => says(save.teacher, before.length && a.s > best ? 'beat' : a.s >= 88 ? 'end5' : a.s >= 55 ? 'end3' : 'end1'), []); void steps;
   const P = pet(pal), friends = P ? dishesWith(save, P.id) : 0, taste = useMemo(() => { if (!P) return ''; const end = notesOf(r.id).end, n = end.find((x) => x.s === P.best) ?? end[Math.floor(Math.random() * end.length)], q = (l: string[]) => l[Math.floor(Math.random() * l.length)]; return a.s < 55 ? q(P.bad) : `${q(P.good)} ${n?.t ?? ''}`; }, []);
-  useEffect(() => { keepSafe(); const w = newlyWon(getSave()); if (w.length) { update((s) => { s.won = [...s.won, ...w.map((i) => i.slot + ':' + i.id)]; s.fresh = [...s.fresh, ...w.map((i) => i.slot + ':' + i.id)]; }); setWon(w); setTimeout(() => sfx('great'), 900); } }, []);
+  useEffect(() => { keepSafe(); let w: Item[] = []; update((q) => { w = collect(q); }); if (w.length) { setWon(w); setTimeout(() => sfx('great'), 900); } }, []);
   return <div class="results"><div class="plateon">{can3D() ? <Dish3D id={r.id} look={look} name={r.name} /> : <DishPic id={r.id} look={look} class="hero" />}<Mascot outfit={save.outfit} mood={a.s >= 80 ? 'wow' : a.s >= 55 ? 'happy' : 'worried'} act={a.s >= 65 ? 'cheer' : 'idle'} class="chef" /></div>
     <div class="rbody"><div class="rhead"><Score n={a.s} big /><div><h1>{verdict(a.s)}</h1><p>{r.name}, {a.part ? `practising ${r.stages.find((s) => s.id === a.part)?.name.toLowerCase()}` : v.name.toLowerCase()}</p><Spoons n={n} /></div></div>
       <div class="said"><Portrait id={save.teacher} mood={a.s >= 80 ? 'wow' : a.s >= 55 ? 'happy' : 'worried'} /><p>{line}</p><span class="who">{teacher(save.teacher).name}</span></div>
@@ -37,6 +38,7 @@ export function Results({ a, r, v, look, snap, pal = '', week, leave, again }: {
       {snap && <figure class="photo"><img src={snap} alt={`Your ${r.name}, the way you plated it`} width="300" height="300" /><figcaption>Your plating, saved in your journal</figcaption></figure>}
       <div class="earned"><p><b>+{xp + (week ? WEEK.bonus : 0)} stitches.</b>{a.d ? ' Double, for the dish of the day.' : ''}{week ? ` ${WEEK.bonus} of them for your third day in the kitchen this week.` : ''} {lvl.level > was.level ? `You reached level ${lvl.level}!` : `${lvl.need - lvl.into} more to level ${lvl.level + 1}.`}</p><div class="seam wide"><i style={{ width: `${(lvl.into / lvl.need) * 100}%` }} /></div></div>
       {!a.part && <section class={cls('atstove pocket', !ready(save, r.id) && 'soon')}><h2>{ready(save, r.id) ? 'You are ready for the real thing' : 'Next stop: your own stove'}</h2><p>{ready(save, r.id) ? `You know this dish now. Cook ${r.name.toLowerCase().startsWith('the ') ? r.name : r.name} at home, with the shopping list, big steps and real timers on this screen.` : 'One more round here will help. You can also go ahead: the big steps, the timers and a reminder of today’s slips come with you.'}</p><button type="button" class="btn" onClick={() => leave('real')}>Cook it for real</button></section>}
-      {won.length > 0 && <div class="won"><h2>New in your wardrobe</h2><div class="wonrow">{won.map((i) => <button type="button" key={i.slot + i.id} class="wonitem" onClick={() => { update((s) => { s.outfit = { ...s.outfit, [i.slot]: i.id }; s.fresh = s.fresh.filter((x) => x !== i.slot + ':' + i.id); }); sfx('pop'); }}><ItemPic i={i} /><b>{i.name}</b><span>{save.outfit[i.slot] === i.id ? 'Wearing it' : 'Tap to wear'}</span></button>)}</div></div>}
+      {won.length > 0 && <div class="won"><h2>New in your wardrobe</h2><div class="wonrow">{won.map((i) => <button type="button" key={i.slot + i.id} class="wonitem" onClick={() => { update((s) => { s.outfit = { ...s.outfit, [i.slot]: i.id }; s.fresh = s.fresh.filter((x) => x !== i.slot + ':' + i.id); }); sfx('pop'); }}><ItemPic i={i} /><b>{i.name}</b><span>{save.outfit[i.slot] === i.id ? 'Wearing it' : 'Tap to wear'}</span></button>)}</div>{won.filter((i) => i.cloth).slice(0, 2).map((i) => <ClothStory key={i.id} i={i} />)}</div>}
+      {!a.part && <Closer id={r.id} />}
       <div class="row end"><button type="button" class="btn" onClick={again}>Cook it again</button><button type="button" class="btn go grow" data-first onClick={() => leave('home')}>Back to the kitchen</button></div></div></div>;
 }

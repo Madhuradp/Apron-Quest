@@ -1,3 +1,4 @@
+import { NextAprons } from './Quests';
 import { Mascot, Pet, Portrait } from '../art/Doll';
 import { FRIEND, dishesWith, pet, petOpen } from '../data/pets';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
@@ -34,6 +35,7 @@ export function Home({ go }: { go: Go }) {
     <Keep />
     <section class="todaybox"><button type="button" class="todaydish" onClick={() => go('recipe-' + dish.id)}><DishPic id={dish.id} /><span class="tag"><b>Dish of the day</b><span class="tname">{dish.name}</span><em>{dailyLeft(s, dish.id) ? 'Double stitches if you cook it today' : 'Cooked. A new one comes tomorrow'}</em></span></button>
       <div class="week"><h2>Your week</h2><ol class="days">{days.map((d, i) => <li key={i} class={cls(d.today && 'today', d.game && 'game', d.real && 'real')} aria-label={`${LONG[i]}: ${d.real ? 'cooked at home' : d.game ? 'cooked in the game' : d.ahead ? 'still to come' : 'no cooking'}`}><i aria-hidden="true" /><span aria-hidden="true">{NAMES[i]}</span></li>)}</ol><p>{done >= WEEK.days ? `${done === 7 ? 'Every day' : `${done} days`} in the kitchen this week. That is ${WEEK.bonus} extra stitches.` : done ? `${done} of ${WEEK.days} days. ${WEEK.days - done === 1 ? 'One more' : `${WEEK.days - done} more`} this week earns ${WEEK.bonus} extra stitches.` : `Cook on any ${WEEK.days} days this week, here or at home, and earn ${WEEK.bonus} extra stitches.`}</p></div></section>
+    <NextAprons go={go} />
     {know.length > 0 && <section class="resume"><h2>Ready for your own stove</h2><div class="rrow">{know.map((r) => <div class="rcard" key={r.id}><DishPic id={r.id} size={220} /><div><b>{r.name}</b><p>You know this one now. {mins(Math.min(...r.versions.map((v) => timeOf(r, v))))} in a real kitchen.</p><div class="row"><button type="button" class="btn small" onClick={() => go('real', { r, v: r.versions[0] })}>See the shopping list</button></div></div></div>)}</div></section>}
     <section class="shelfcats"><h2>Pick a shelf</h2><div class="catgrid">{CATS.map((c) => { const n = inCat(c.id).length; return n ? <button key={c.id} type="button" class="cat" onClick={() => go('recipes', { cat: c.id })}><DishPic id={c.dish} size={300} /><b>{c.name}</b><span>{n} {n === 1 ? 'recipe' : 'recipes'}</span></button> : null; })}</div></section></div>;
 }

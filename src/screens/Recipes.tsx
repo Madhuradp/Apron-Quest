@@ -1,3 +1,4 @@
+import { Earns } from './Quests';
 import type { ComponentType } from 'preact';
 import { Portrait } from '../art/Doll';
 import { useEffect, useMemo, useState } from 'preact/hooks';
@@ -44,6 +45,7 @@ export function Detail({ r, go }: { r: Recipe; go: Go }) {
       <fieldset class="opts modes"><legend>How well do you know it?</legend>{MODES.map(([id, n, d]) => <label key={id} class={cls('pocket opt', m === id && 'on')}><input type="radio" name="mode" checked={m === id} onChange={() => { setM(id); sfx('tap'); }} /><b>{n}</b><span>{d}</span></label>)}</fieldset>
       <div class="startbar"><button type="button" class="withT" onClick={() => go('wardrobe', { tab: 'teacher' })}><Portrait id={s.teacher} /><span>With {T.name}</span></button><div class="grow">{old && <button type="button" class="btn go big" onClick={() => go('cook', { r, v, m: old.m, resume: true })}>Carry on where you stopped</button>}<button type="button" class={cls('btn big', !old && 'go')} onClick={() => go('cook', { r, v, m })}>{old ? 'Start again' : 'Start cooking'}</button></div></div>
       <section class="atstove pocket"><h2>{s.stove?.r === r.id ? 'On your stove right now' : home.length ? `Cooked at home ${home.length === 1 ? 'once' : `${home.length} times`}` : ready(s, r.id) ? 'Ready for the real thing' : 'Cook it for real'}</h2><p>{s.stove?.r === r.id ? 'Your place in the recipe is kept.' : home.length && home[home.length - 1].note ? `Your note: ${home[home.length - 1].note}` : 'A shopping list, one big step at a time, real timers, and reminders of what went wrong in practice.'}</p><button type="button" class="btn" onClick={() => go('real', { r, v: s.stove?.r === r.id ? r.versions.find((x) => x.id === s.stove!.v) ?? v : v })}>{s.stove?.r === r.id ? 'Back to the stove' : 'Take it to my kitchen'}</button></section>
+      <Earns id={r.id} go={go} />
       {r.safety && <p class="safety"><b>Good to know:</b> {local(r.safety, u)}</p>}
       <Taste r={r} story />
       <GoodFor r={r} v={v} />

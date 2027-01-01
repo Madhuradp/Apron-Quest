@@ -1,4 +1,6 @@
 /** Apron fabrics. The one you wear also trims the whole app. */
+import { LOOMS } from './looms';
+import { PRINTS } from './prints';
 export interface Fabric { size: number; tile: string; main: string; thread: string; field: string; deep: string }
 const berry = (x: number, y: number, s: number) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 11C-8 6-11-3-7-7-3-10 3-10 7-7 11-3 8 6 0 11Z" fill="#e2293a"/><path d="M-7-7Q0-14 7-7L3-5 0-9-3-5Z" fill="#4f8a3a"/><g fill="#ffe08a"><circle cx="-3" cy="-2" r=".9"/><circle cx="3" cy="-2" r=".9"/><circle cx="0" cy="3" r=".9"/></g></g>`;
 const cherry = (x: number, y: number) => `<g transform="translate(${x} ${y})"><path d="M-5 5Q-3-6 5-11Q5-3 7 6" fill="none" stroke="#a9c97a" stroke-width="1.6"/><circle cx="-5" cy="7" r="5" fill="#d8213c"/><circle cx="7" cy="8" r="5" fill="#d8213c"/><circle cx="-6.6" cy="5.4" r="1.3" fill="#fff"/><circle cx="5.4" cy="6.4" r="1.3" fill="#fff"/></g>`;
@@ -21,6 +23,7 @@ export const FABRIC: Record<string, Fabric> = {
   galaxy: { size: 60, main: '#2b2f6e', thread: '#ffe27a', field: '#d6cff5', deep: '#1c2050', tile: '<rect width="60" height="60" fill="#2b2f6e"/><path d="M20 8a9 9 0 1 0 8 13a7 7 0 1 1-8-13Z" fill="#ffe27a"/><g fill="#fff"><path d="M46 38l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6Z"/><circle cx="48" cy="12" r="1.4"/><circle cx="12" cy="44" r="1.7"/><circle cx="30" cy="50" r="1.1"/><circle cx="38" cy="24" r="1.1"/></g>' },
   gold: { size: 40, main: '#8a1f3c', thread: '#ffd24d', field: '#ffe7a6', deep: '#5e1228', tile: '<rect width="40" height="40" fill="#8a1f3c"/><g fill="none" stroke="#ffd24d" stroke-width="1.6"><path d="M20 2L38 20L20 38L2 20Z"/><path d="M20 11L29 20L20 29L11 20Z"/></g><circle cx="20" cy="20" r="2.6" fill="#ffd24d"/><circle cx="0" cy="0" r="2.4" fill="#ffd24d"/><circle cx="40" cy="0" r="2.4" fill="#ffd24d"/><circle cx="0" cy="40" r="2.4" fill="#ffd24d"/><circle cx="40" cy="40" r="2.4" fill="#ffd24d"/>' },
 };
+Object.assign(FABRIC, PRINTS, LOOMS);
 export const fabric = (id: string) => FABRIC[id] ?? FABRIC.gingham;
 export const fabricUrl = (id: string) => { const f = fabric(id); return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${f.size}" height="${f.size}" viewBox="0 0 ${f.size} ${f.size}">${f.tile}</svg>`)}")`; };
 export function dress(id: string) { const f = fabric(id), r = document.documentElement.style; r.setProperty('--cloth-img', fabricUrl(id)); r.setProperty('--cloth-size', f.size + 'px'); r.setProperty('--cloth', f.main); r.setProperty('--cloth-deep', f.deep); r.setProperty('--thread', f.thread); r.setProperty('--field', f.field); document.querySelector('meta[name=theme-color]')?.setAttribute('content', f.main); }

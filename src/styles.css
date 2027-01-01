@@ -333,3 +333,12 @@ input::placeholder, textarea::placeholder { color: #6a6f90; opacity: 1; }
 @keyframes walkin { from { margin-left: -60px; } } @keyframes hopnow { 50% { transform: translateY(-5px); } }
 @media (min-width: 900px) { .kitch { height: clamp(150px, 26dvh, 250px); margin: -18px -22px 0; } }
 @media (prefers-reduced-motion: reduce) { .kitch .walker, .kitch .k.now { animation: none; transition: none; } }
+/* apron quests */
+.sewn { display: grid; gap: 3px; width: 100%; max-width: 260px; } .sewn .seam { height: 10px; border-radius: 5px; } .sewn .seam::before { top: 4px; } .sewn .seam > i { top: 3px; } .sewn em, .qtag em { font-style: normal; font-size: 0.85rem; color: var(--ink-soft); } .item .sewn { padding: 0 8px; }
+.toearn { margin: 26px 0 12px; } .items { grid-auto-flow: dense; }
+.quest { grid-column: 1 / -1; padding: 18px 18px 22px; display: grid; gap: 12px 20px; align-items: center; justify-items: start; text-align: left; } .quest > div { display: grid; gap: 8px; width: 100%; } .quest .mascot { justify-self: center; }
+.qdishes { display: flex; flex-wrap: wrap; gap: 10px; } .qdish { display: grid; grid-template-columns: 52px 1fr; gap: 10px; align-items: center; min-height: 52px; padding: 5px 14px 5px 6px; border: 0; border-radius: 14px; background: var(--field); font-weight: 700; font-size: 0.95rem; text-align: left; line-height: 1.2; } .qdish img, .qdish canvas, .qdish svg { width: 52px; height: 46px; object-fit: cover; border-radius: 10px; }
+.earns, .closer { display: grid; gap: 12px; } .qtags { display: flex; flex-wrap: wrap; gap: 10px 24px; } .qtag { display: grid; grid-template-columns: 46px 1fr; gap: 12px; align-items: center; padding: 0; min-height: 52px; border: 0; background: none; text-align: left; line-height: 1.25; max-width: 360px; } .qtag .swatch { width: 46px; height: 52px; border-width: 2px; border-radius: 5px 5px 15px 15px; } .qtag b, .qtag em { display: block; }
+.nextap .rcard .swatch { flex: none; }
+.clothsay { padding: 2px 0 2px 14px; border-left: 4px dotted var(--cloth); font-size: 0.95rem; line-height: 1.45; text-align: left; max-width: 52ch; } .clothsay b { display: block; } .worldsay { margin: -6px 0 14px; } .worn { display: grid; gap: 6px; justify-items: start; text-align: left; margin-top: 12px; }
+.won .clothsay { margin-top: 12px; }
